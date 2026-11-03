@@ -105,6 +105,8 @@ A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if
 
 dyndolod.info's Help/Clean-Save explains when a clean save is needed. It says there is no need for one when only updating existing DynDOLOD plugins and Occlusion.esp, which is why the clean save is off in a new setup.
 
+**New game:** the tick beside **START**. Tick it when you will start a new character after the run: a new game has no save to keep clean, so the clean save and the save to play are left out of every run while it is ticked (their rows say so, and the preview lists them as left out). Untick it once you play on an existing save again. It is kept in the setup.
+
 **Clean save, with DevBench:**
 1. Your newest save is loaded (never one the runner made) and left for a full minute.
 2. DynDOLOD is switched off by its own menu's call, then 30 seconds.
