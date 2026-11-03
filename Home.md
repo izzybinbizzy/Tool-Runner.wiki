@@ -1,3 +1,275 @@
 # MO2 Tool Runner - the guide
 
-The full guide is being added.
+MO2 Tool Runner runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (shader caches, DynDOLOD's clean save, Synthesis, PGPatcher, the LOD tools, Pandora and more) in the right order, unattended, and puts your profile back exactly as it was. This page is the full guide; the [README](https://github.com/izzybinbizzy/MO2-Tool-Runner#readme) is the short version.
+
+**Contents:**
+- [What a run does](#what-a-run-does)
+- [Install and first run](#install-and-first-run)
+- [The window](#the-window)
+- [The steps](#the-steps)
+- [The clean save and the save to play](#the-clean-save-and-the-save-to-play)
+- [Each tool's own settings](#each-tools-own-settings)
+- [Settings](#settings)
+- [The setup file](#the-setup-file)
+- [Command line](#command-line)
+- [Where it keeps its files](#where-it-keeps-its-files)
+- [Safety](#safety)
+- [Troubleshooting](#troubleshooting)
+- [Credits and license](#credits-and-license)
+
+---
+
+## What a run does
+
+1. **Checks.** Every tool and setting is checked before anything changes: the tools are there, DynDOLOD is not unpacked over an older version and is in Expert mode, there is enough disk space, no game or download is running. A blocking problem stops the run with nothing changed.
+2. **Preview.** It shows what will happen: the tools in order, every mod it switches off and why ("made by X", "replaced by X", "<plugin> needs <master> from <mod>"), the mods it replaces for good, when the game starts, and about how long it takes. Nothing changes until you press Start.
+3. **Every output off.** The outputs of every step that will run are switched off before the first tool (plus every mod whose plugin needs one of them), so no tool ever reads its own or a later tool's old output.
+4. **Each step in order.** For each step:
+   - the old output is set aside in the run's backup;
+   - the tool runs and is watched until it is done (or stuck);
+   - its new output is filed into its own mod and switched on;
+   - the load order is put back byte for byte.
+5. **The end.** The load order is as before, plus this run's outputs (on), minus the mods they replace (off).
+
+A run keeps a record (`journal.json` in its run folder). If the PC crashes or loses power mid-run, the next start offers **Put my profile back**, and everything is restored from that record.
+
+## Install and first run
+
+**Requirements:**
+- Windows 10 or 11
+- Skyrim SE / AE (Steam or GOG); not Skyrim VR
+- Mod Organizer 2.5
+- [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0)
+- SKSE, for the steps that start the game
+- each tool you want it to run, in Mod Organizer's Executables list
+- optional: [DevBench](https://www.nexusmods.com/skyrimspecialedition/mods/181326)
+
+1. Unpack the zip anywhere outside the game folder and outside Mod Organizer, for example next to DynDOLOD and xLODGen.
+2. Start `MO2 Tool Runner.exe` on its own. Do not add it to Mod Organizer's Executables list: it closes and starts Mod Organizer itself between steps.
+3. **New setup** (Ctrl+N): pick `ModOrganizer.exe`, its instance and the profile. The steps are found from the Executables list and put in the default order; a tool you do not have is left out. Outputs are named `<output> - <profile>` (for example `DynDOLOD Output - My Profile`), so every profile keeps its own.
+4. **Settings** (Ctrl+,): pick each step and press **Learn its settings (opens its own window)** (see [Each tool's own settings](#each-tools-own-settings)).
+5. **Check** (F5). When it is clean, press **Start** (Ctrl+Enter).
+
+## The window
+
+- **Left:** the steps, each with its tick, the last time it ran and how it went.
+  - Right-click a step to run it alone, run from it, or run up to it.
+  - Space switches the selected step on or off.
+  - Alt+Up / Alt+Down moves it.
+- **Right:** the running step, its time left, the tool's own progress and plain messages.
+- **Start and Stop:** always in the same place.
+  - **Stop now** ends the running tool and puts everything back (under a minute).
+  - **Stop after this step** lets the step finish first.
+- **History** (Ctrl+H): every past run with its steps, times, notes and log; **Open its folder**.
+- **What MO2 changed** (Ctrl+M): every mod added to or removed from Mod Organizer, and in each profile every mod added, removed, ticked, unticked or moved (and into which section), with when and whether a run did it. **Look now** notes the current state.
+- **Alerts** when a run ends: a Windows notification and a sound (on), a taskbar flash (off). The window never pulls itself or any tool to the front.
+- **Closing the window never stops a run.** Open it again to watch.
+
+## The steps
+
+The default order (from dyndolod.info and the SnowFixer, AutoBlend and PGPatcher pages):
+
+| # | key | step | notes |
+|---|---|---|---|
+| 1 | `shaders` | Shader caches | The game builds each shader mod's cache at its main menu. Only rebuilt when the shader mod, its settings, a shader feature mod or the game changed (Settings). |
+| 2 | `cleansave` | Clean save | DynDOLOD's clean save, in game. Off in a new setup. |
+| 3 | `wryebash` | Wrye Bash | Guided: the window asks you to build the Bashed Patch and press Done, then files the patch into its own mod. Off in a new setup. |
+| 4 | `synthesis` | Synthesis | Your saved Synthesis pipeline. |
+| 5 | `snowfixer` | SnowFixer | Before AutoBlend and PGPatcher (its author's order). |
+| 6 | `autoblend` | AutoBlend | Before PGPatcher (its author's order). |
+| 7 | `pgpatcher` | PGPatcher | Before TexGen, TreeLODGen and DynDOLOD. |
+| 8 | `xlodgen` | xLODGen | Terrain LOD, before DynDOLOD. |
+| 9 | `acmos` | ACMOS Road Generator | Paints roads into the terrain LOD xLODGen just made. |
+| 10 | `grass` | Grass cache | Faster NGIO, or the game itself. A current grass cache comes before grass LOD. |
+| 11 | `treelodgen` | TreeLODGen | Before TexGen. |
+| 12 | `texgen` | TexGen | Before DynDOLOD / AnvilLOD. |
+| 13 | `dyndolod` | DynDOLOD | After every other patch. |
+| 13 | `anvillod` | AnvilLOD | In place of DynDOLOD. |
+| 14 | `pandora` | Pandora Behaviour Engine+ | |
+| 15 | `playsave` | Save to play | Off in a new setup. |
+
+A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if it is done, the step goes on; if its window asks a question the runner knows, it is answered; an unknown question stops the step and shows its text.
+
+**Order rules.** Moving a step so that one of these breaks opens a warning with the reason:
+- clean save before xLODGen;
+- Synthesis and Wrye Bash before DynDOLOD;
+- SnowFixer and AutoBlend before PGPatcher;
+- PGPatcher before TexGen, TreeLODGen and DynDOLOD;
+- xLODGen before ACMOS and DynDOLOD;
+- the grass cache before TexGen and DynDOLOD;
+- TreeLODGen before TexGen;
+- TexGen before DynDOLOD and AnvilLOD;
+- DynDOLOD before the save to play.
+
+## The clean save and the save to play
+
+dyndolod.info's Help/Clean-Save explains when a clean save is needed. It says there is no need for one when only updating existing DynDOLOD plugins and Occlusion.esp, which is why the clean save is off in a new setup.
+
+**Clean save, with DevBench:**
+1. Your newest save is loaded (never one the runner made) and left for a full minute.
+2. DynDOLOD is switched off by its own menu's call, then 30 seconds.
+3. You are taken off a horse and out of a fight.
+4. Where you stand is noted, and you and your followers go to the QASmoke test cell.
+5. It saves there and the game closes.
+6. Every old output is switched off.
+7. That save is loaded past its missing-file warnings, left a full minute, and saved again. This is the clean save the rebuild starts from.
+
+Only DynDOLOD's *generated* output is switched off; DynDOLOD DLL NG, its Resources and every other DynDOLOD mod stay on.
+
+**Save to play:**
+1. The clean save is loaded with every new output on and left a full minute.
+2. You and your followers are taken back to the spot you stood on.
+3. DynDOLOD is switched on again.
+4. It saves as `MO2 Tool Runner - ready to play`. Load that save to play.
+
+**Without DevBench**, both are guided: the window says each in-game step ("note exactly where you are", "go back to the place you noted") and waits for **Done**.
+
+**Shaders:** the game never loads a save while its shaders compile, and a compile at the save-to-play start is reported (the shader cache was out of date).
+
+## Each tool's own settings
+
+The runner never draws a tool's options in its own window. Instead:
+
+- **Learn its settings (opens its own window):** the tool opens through Mod Organizer, you set it up the way you always do and close it. The runner keeps every settings file the tool changed (in its own folders and in Mod Organizer's overwrite). Before each run of that step those files are put in place, and after it they go back to what they were, also after a failure or a crash.
+- **To change a setting**, learn it again.
+- TexGen and DynDOLOD keep their window's values in no file; their values are read off their own debug log instead, and a run notes any value that differs from what was learned.
+- **Find the mods it is built from** (LOD steps): the mods in your profile that change grass, trees or landscape, each with its Nexus page, plus the LOD tool's help pages. On a Community Shaders setup, dyndolod.info's Community Shaders page comes first. The runner never guesses another author's values.
+- **Check its tools for updates:** each tool's newest version from Nexus or GitHub. **Open its download page** opens it in your browser; the runner downloads and installs nothing.
+
+## Settings
+
+| setting | what it does | default |
+|---|---|---|
+| Shader caches | rebuild when changed / every run / never | when changed |
+| Idle time | minutes a tool may sit with no work before it is checked | 2 |
+| Free disk space | GB a run needs before it starts | 20 |
+| Alerts | notification, sound, taskbar flash | on, on, off |
+| Before / after a run | commands run before the run starts (must succeed) and after it ends | none |
+| Preview before a run | the what-will-happen box | on |
+| Backups kept | runs whose old outputs stay in the backups folder (0 = all) | 5 |
+| A run at a set time | a Windows scheduled task, once or every day, only while you are signed in; a missed time is skipped, never run later | none |
+| What MO2 changed | profiles and mod-name beginnings to leave out of that view | none |
+| The window's look | a theme, applied at once (a copy of `Theme template.json` in the Themes folder; every value says where it shows) | built-in |
+
+## The setup file
+
+Each setup is a JSON file in `MO2 Tool Runner Data\Setups\`. The window writes it; you rarely need to open it. Unknown keys are kept as they are.
+
+**Top level:**
+
+| key | meaning |
+|---|---|
+| `name` | the setup's name |
+| `mo2.exe`, `mo2.instance`, `mo2.profile` | Mod Organizer, its instance folder, the profile to run |
+| `backups`, `scratch` | where old outputs are kept and where tools write before their output is filed |
+| `outputPattern` | how outputs are named (`{output} - {profile}`) |
+| `shaderRebuild` | `whenChanged`, `always` or `never` |
+| `idleMinutes`, `minFreeGb`, `keepBackups` | the settings above |
+| `alerts` | `notification`, `sound`, `flash` |
+| `beforeRun`, `afterRun` | commands, one per line |
+| `lodOutputs` | the LOD outputs switched off while the LOD tools run |
+| `placement` | where generated plugins go in the plugin list (for example `PGPatcher.esp` last among masters, `DynDOLOD.esp` and `Occlusion.esp` at the end) |
+| `gameFolderWrites` | false: nothing is written into the game folder (the game-run grass cache needs NGIO's PrecacheGrass.txt there, so that route asks for true) |
+| `steps` | the steps in order: `step` (its key), `on`, `settings` |
+
+**Step settings most steps share:**
+
+| key | meaning |
+|---|---|
+| `executable` | the tool's title in Mod Organizer's Executables list |
+| `args` | extra arguments for the tool |
+| `output_mod` | the mod its output is filed into |
+| `output_dir` | where the tool writes before the output is filed |
+| `deadline_min` | the longest the step may take |
+| `disable_during` / `enable_during` | mods switched off / on while this step runs |
+| `replaces` | mods its output replaces for good (switched off at the end) |
+| `worldspaces` | (xLODGen, DynDOLOD) the worldspaces, or `all` |
+
+**Step-specific settings:**
+
+| step | keys |
+|---|---|
+| `shaders` | `caches` (each: `shader_mod`, `output_mod`, optional `settings_mod`), `launch_executable` |
+| `cleansave` | `interior_cell` (QASmoke), `wait_s` (60), `dyndolod_wait_s` (30), `dyndolod_off`, `save` (a save to load instead of your newest), `launch_executable` |
+| `wryebash` | `patch` (the patch file's name) |
+| `acmos` | `reads` (the LOD folder it paints), `then_move_to_mod` |
+| `grass` | `by` (`fasterngio` or `game`), `fasterngio_exe` |
+| `treelodgen` | `exe`, `dyndolod` (DynDOLOD's folder) |
+| `playsave` | `launch_executable`, `save` |
+
+## Command line
+
+The window is not needed for any of these:
+
+```
+"MO2 Tool Runner.exe" run --setup <file> [--only <step> | --from <step> | --until <step>]
+"MO2 Tool Runner.exe" check --setup <file>              the checks Start runs, nothing changed
+"MO2 Tool Runner.exe" preview --setup <file>            what a run would do, nothing changed
+"MO2 Tool Runner.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
+"MO2 Tool Runner.exe" updates --setup <file>            the tools' newest versions
+"MO2 Tool Runner.exe" restore                           put back a run that did not finish
+"MO2 Tool Runner.exe" stop                              stop the running run now (safely)
+"MO2 Tool Runner.exe" stop-after                        stop it after the running step
+"MO2 Tool Runner.exe" changes [--look]                  what MO2 changed (--look: look now first)
+```
+
+Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
+
+| code | meaning |
+|---|---|
+| 0 | finished / clean |
+| 1 | failed / refused |
+| 2 | stopped |
+| 3 | wrong arguments |
+| 4 | (`updates`) a tool has a newer version |
+
+## Where it keeps its files
+
+`MO2 Tool Runner Data` beside the exe, or `%LOCALAPPDATA%\MO2 Tool Runner` when that folder cannot be written:
+
+- `Setups\` - your setups
+- `Runs\<run>\` - each run's record (`journal.json`), its `log.txt` and the load-order files from before it; `Runs\current log.txt` mirrors the running run's log
+- `Backups\` - each run's old outputs (the last 5 runs)
+- `Scratch\` - tools' working output before it is filed
+- `Themes\` - `Theme template.json` and your themes
+- `MO2 Changes\` - the What MO2 changed history (the last 10,000 changes)
+
+To remove the program, delete its folder; nothing is installed anywhere else. A scheduled run is a Windows task named `MO2 Tool Runner - <setup>` (remove it in Settings first).
+
+## Safety
+
+- It never writes into the game folder (unless a setup asks for the game-run grass cache).
+- It never brings a window to the front and never moves your mouse.
+- It never ends a program it did not start. A program you start from Mod Organizer while a run goes (xEdit, BodySlide) is waited for, and a game it did not start is never closed.
+- It never runs beside another run of itself, a running game or a Mod Organizer download.
+- A tool it stops is stopped by the process it started, never by name.
+- Windows' own message boxes are answered in any language. Mod Organizer's and the game's questions are read by their English wording; in another language the step stops and shows the question instead of guessing.
+
+## Troubleshooting
+
+- **Check (F5) names a problem.** Fix what it names; nothing has changed yet.
+- **A step failed.** Its old output is back and the run's log says why: **History** > the run > **Open its folder** > `log.txt`.
+- **The PC crashed mid-run.** Start the program and press **Put my profile back**.
+- **A tool's settings look wrong.** Learn them again (Settings > the step > **Learn its settings**).
+- **The shader cache rebuilds every run.** Settings > Shader caches; a rebuild only happens when the shader mod, its settings, a shader feature mod or the game changed. A compile at the save-to-play start means the cache was out of date.
+- **A tool asks something the runner does not know.** The step stops and shows the question: answer it in the tool once (or learn its settings), then run again.
+
+**Bug reports:** the Bugs tab on the Nexus page, with the run's `log.txt`, the step and the tool's version.
+
+## Credits and license
+
+The tools it runs belong to their authors; MO2 Tool Runner only starts the copy you downloaded and presses its buttons, and none of their files are in the download:
+
+- DynDOLOD, TexGen and xLODGen - sheson
+- PGPatcher - hakasapl and its contributors
+- Snow Fixer, AutoBlend and TreeLODGen - Cl3mus
+- ACMOS Road Generator - DoubleYou
+- Faster NGIO Grass Cache - hanotak
+- AnvilLOD - Julio005
+- Synthesis - Noggog and the Mutagen team
+- Pandora Behaviour Engine Plus - the Pandora team
+- Wrye Bash - the Wrye Bash team
+- DevBench - alandtse
+- Mod Organizer 2 - the Mod Organizer 2 team
+
+Built on Microsoft .NET and System.Management (MIT). MO2 Tool Runner is GPL-3.0-or-later.
