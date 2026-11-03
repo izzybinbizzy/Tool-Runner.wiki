@@ -245,6 +245,20 @@ To remove the program, delete its folder; nothing is installed anywhere else. A 
 - A tool it stops is stopped by the process it started, never by name.
 - Windows' own message boxes are answered in any language. Mod Organizer's and the game's questions are read by their English wording; in another language the step stops and shows the question instead of guessing.
 
+## Mod Organizer and game troubles it handles
+
+Each of these was met on a real setup; the runner deals with it by itself and says so in the run's log.
+
+| trouble | what the runner does |
+|---|---|
+| Steam is not running | A Steam copy of the game needs it, or Mod Organizer waits on its "start Steam?" question. Steam is started first (quietly) and given time to sign in. |
+| Two Mod Organizers start at once | A second copy started at the same moment (a download link, a click) shows "already running". That box is answered and the run goes on. |
+| A game that died left a program behind | A crash reporter still running inside Mod Organizer's virtual folder can crash Mod Organizer's next start. The start waits up to 2 minutes for it, ends it if the run's own game left it, else names it and stops. |
+| A download stuck as "unfinished" | A finished download whose `.unfinished` copy stayed beside it (the same bytes) is not taken as a download in progress. The check names it - clear its row in Mod Organizer's Downloads tab. |
+| An SKSE plugin fails to load | Windows' "plugin failed to load" box before the game is up is answered **No** (the game goes on without that plugin) and the plugin is named in the log. |
+| A mod's message box after a load | A box that opens while a save settles (a mod's notice, a perk reset) is answered like a load box; one that says another box will follow is waited for (up to 10 minutes). |
+| A warm Bottled Shaders start | Its own "start-up pass over" line ends the compile watch early, so a start with nothing to compile does not sit 5 minutes at the main menu. |
+
 ## Troubleshooting
 
 - **Check (F5) names a problem.** Fix what it names; nothing has changed yet.
