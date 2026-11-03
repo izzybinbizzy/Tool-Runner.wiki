@@ -207,10 +207,10 @@ The window is not needed for any of these:
 "MO2 Tool Runner.exe" preview --setup <file>            what a run would do, nothing changed
 "MO2 Tool Runner.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
 "MO2 Tool Runner.exe" updates --setup <file>            the tools' newest versions
-"MO2 Tool Runner.exe" restore                           put back a run that did not finish
+"MO2 Tool Runner.exe" restore [--setup <file>]          put back a run that did not finish
 "MO2 Tool Runner.exe" stop                              stop the running run now (safely)
 "MO2 Tool Runner.exe" stop-after                        stop it after the running step
-"MO2 Tool Runner.exe" changes [--look]                  what MO2 changed (--look: look now first)
+"MO2 Tool Runner.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
 ```
 
 Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
