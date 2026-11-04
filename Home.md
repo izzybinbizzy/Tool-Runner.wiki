@@ -1,6 +1,6 @@
-# MO2 Tool Runner - the guide
+# Skyrim Utility Patcher - the guide
 
-MO2 Tool Runner runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (shader caches, DynDOLOD's clean save, Synthesis, PGPatcher, the LOD tools, Pandora and more) in the right order, unattended, and puts your profile back exactly as it was. This page is the full guide; the [README](https://github.com/izzybinbizzy/MO2-Tool-Runner#readme) is the short version.
+Skyrim Utility Patcher runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (shader caches, DynDOLOD's clean save, Synthesis, PGPatcher, the LOD tools, Pandora and more) in the right order, unattended, and puts your profile back exactly as it was. This page is the full guide; the [README](https://github.com/izzybinbizzy/Skyrim-Utility-Patcher#readme) is the short version.
 
 **Contents:**
 - [What a run does](#what-a-run-does)
@@ -45,7 +45,7 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
 - optional: [DevBench](https://www.nexusmods.com/skyrimspecialedition/mods/181326)
 
 1. Unpack the zip anywhere outside the game folder and outside Mod Organizer, for example next to DynDOLOD and xLODGen.
-2. Start `MO2 Tool Runner.exe` on its own. Do not add it to Mod Organizer's Executables list: it closes and starts Mod Organizer itself between steps.
+2. Start `Skyrim Utility Patcher.exe` on its own. Do not add it to Mod Organizer's Executables list: it closes and starts Mod Organizer itself between steps.
 3. **New setup** (Ctrl+N): pick `ModOrganizer.exe`, its instance and the profile. The steps are found from the Executables list and put in the default order; a tool you do not have is left out. Outputs are named `<output> - <profile>` (for example `DynDOLOD Output - My Profile`), so every profile keeps its own.
 4. **Settings** (Ctrl+,): pick each step and press **Learn its settings (opens its own window)** (see [Each tool's own settings](#each-tools-own-settings)).
 5. **Check** (F5). When it is clean, press **Start** (Ctrl+Enter).
@@ -61,6 +61,8 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
   - **Stop now** ends the running tool and puts everything back (under a minute).
   - **Stop after this step** lets the step finish first.
 - **History** (Ctrl+H): every past run with its steps, times, notes and log; **Open its folder**.
+- **Run again from <step>:** shown when the last run failed or was stopped - starts it again at the step that did not finish; the steps before it are not run again.
+- **Queue:** run several setups one after another. Tick them, put them in order, and choose whether a failed run ends the queue or the next setup starts anyway (a stopped run always ends it).
 - **What MO2 changed** (Ctrl+M): every mod added to or removed from Mod Organizer, and in each profile every mod added, removed, ticked, unticked or moved (and into which section), with when and whether a run did it. **Look now** notes the current state.
 - **Alerts** when a run ends: a Windows notification and a sound (on), a taskbar flash (off). The window never pulls itself or any tool to the front.
 - **Closing the window never stops a run.** Open it again to watch.
@@ -122,7 +124,7 @@ Only DynDOLOD's *generated* output is switched off; DynDOLOD DLL NG, its Resourc
 1. The clean save is loaded with every new output on and left a full minute.
 2. You and your followers are taken back to the spot you stood on.
 3. DynDOLOD is switched on again.
-4. It saves as `MO2 Tool Runner - ready to play`. Load that save to play.
+4. It saves as `Skyrim Utility Patcher - ready to play`. Load that save to play.
 
 **Without DevBench**, both are guided: the window says each in-game step ("note exactly where you are", "go back to the place you noted") and waits for **Done**.
 
@@ -149,13 +151,12 @@ The runner never draws a tool's options in its own window. Instead:
 | Before / after a run | commands run before the run starts (must succeed) and after it ends | none |
 | Preview before a run | the what-will-happen box | on |
 | Backups kept | runs whose old outputs stay in the backups folder (0 = all) | 5 |
-| A run at a set time | a Windows scheduled task, once or every day, only while you are signed in; a missed time is skipped, never run later | none |
 | What MO2 changed | profiles and mod-name beginnings to leave out of that view | none |
 | The window's look | a theme, applied at once (a copy of `Theme template.json` in the Themes folder; every value says where it shows) | built-in |
 
 ## The setup file
 
-Each setup is a JSON file in `MO2 Tool Runner Data\Setups\`. The window writes it; you rarely need to open it. Unknown keys are kept as they are.
+Each setup is a JSON file in `Skyrim Utility Patcher Data\Setups\`. The window writes it; you rarely need to open it. Unknown keys are kept as they are.
 
 **Top level:**
 
@@ -204,15 +205,18 @@ Each setup is a JSON file in `MO2 Tool Runner Data\Setups\`. The window writes i
 The window is not needed for any of these:
 
 ```
-"MO2 Tool Runner.exe" run --setup <file> [--only <step> | --from <step> | --until <step>]
-"MO2 Tool Runner.exe" check --setup <file>              the checks Start runs, nothing changed
-"MO2 Tool Runner.exe" preview --setup <file>            what a run would do, nothing changed
-"MO2 Tool Runner.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
-"MO2 Tool Runner.exe" updates --setup <file>            the tools' newest versions
-"MO2 Tool Runner.exe" restore [--setup <file>]          put back a run that did not finish
-"MO2 Tool Runner.exe" stop                              stop the running run now (safely)
-"MO2 Tool Runner.exe" stop-after                        stop it after the running step
-"MO2 Tool Runner.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
+"Skyrim Utility Patcher.exe" run --setup <file> [--only <step> | --from <step> | --until <step>]
+"Skyrim Utility Patcher.exe" retry --setup <file>              the last run again, from the step that did not finish
+"Skyrim Utility Patcher.exe" queue --setup <file> --setup <file> ... [--keep-going]   several setups, one after another
+"Skyrim Utility Patcher.exe" check --setup <file>              the checks Start runs, nothing changed
+"Skyrim Utility Patcher.exe" preview --setup <file>            what a run would do, nothing changed
+"Skyrim Utility Patcher.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
+"Skyrim Utility Patcher.exe" updates --setup <file>            the tools' newest versions
+"Skyrim Utility Patcher.exe" restore [--setup <file>]          put back a run that did not finish
+"Skyrim Utility Patcher.exe" stop                              stop the running run now (safely)
+"Skyrim Utility Patcher.exe" stop-after                        stop it after the running step
+"Skyrim Utility Patcher.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
+"Skyrim Utility Patcher.exe" import --file <setup file> [--name <name>]   a setup file copied into the Setups folder
 ```
 
 Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
@@ -227,7 +231,7 @@ Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 
 ## Where it keeps its files
 
-`MO2 Tool Runner Data` beside the exe, or `%LOCALAPPDATA%\MO2 Tool Runner` when that folder cannot be written:
+`Skyrim Utility Patcher Data` beside the exe, or `%LOCALAPPDATA%\Skyrim Utility Patcher` when that folder cannot be written:
 
 - `Setups\` - your setups
 - `Runs\<run>\` - each run's record (`journal.json`), its `log.txt` and the load-order files from before it; `Runs\current log.txt` mirrors the running run's log
@@ -236,7 +240,7 @@ Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 - `Themes\` - `Theme template.json` and your themes
 - `MO2 Changes\` - the What MO2 changed history (the last 10,000 changes)
 
-To remove the program, delete its folder; nothing is installed anywhere else. A scheduled run is a Windows task named `MO2 Tool Runner - <setup>` (remove it in Settings first).
+To remove the program, delete its folder; nothing is installed anywhere else.
 
 ## Safety
 
@@ -244,6 +248,7 @@ To remove the program, delete its folder; nothing is installed anywhere else. A 
 - It never brings a window to the front and never moves your mouse.
 - It never ends a program it did not start. A program you start from Mod Organizer while a run goes (xEdit, BodySlide) is waited for, and a game it did not start is never closed.
 - It never runs beside another run of itself, a running game or a Mod Organizer download.
+- Before a run it also checks the PC: Mod Organizer and the runner started the same way (both normal, or both as administrator); no second Mod Organizer install open; the plugin limit (254 full plugins, 4096 light ones - `.esl` files and ESL-flagged plugins - counted the way the game counts); a Windows restart waiting for an update; running on battery; folders whose path is so long that a tool could pass Windows' 260-letter limit. It warns about folders that cause trouble - inside Program Files, kept in step by a cloud app, on a network drive - and about Windows' controlled folder access.
 - A tool it stops is stopped by the process it started, never by name.
 - Windows' own message boxes are answered in any language. Mod Organizer's and the game's questions are read by their English wording; in another language the step stops and shows the question instead of guessing.
 
@@ -274,7 +279,7 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 
 ## Credits and license
 
-The tools it runs belong to their authors; MO2 Tool Runner only starts the copy you downloaded and presses its buttons, and none of their files are in the download:
+The tools it runs belong to their authors; Skyrim Utility Patcher only starts the copy you downloaded and presses its buttons, and none of their files are in the download:
 
 - DynDOLOD, TexGen and xLODGen - sheson
 - PGPatcher - hakasapl and its contributors
@@ -288,4 +293,4 @@ The tools it runs belong to their authors; MO2 Tool Runner only starts the copy 
 - DevBench - alandtse
 - Mod Organizer 2 - the Mod Organizer 2 team
 
-Built on Microsoft .NET and System.Management (MIT). MO2 Tool Runner is GPL-3.0-or-later.
+Built on Microsoft .NET and System.Management (MIT). Skyrim Utility Patcher is GPL-3.0-or-later.
