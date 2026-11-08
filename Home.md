@@ -113,7 +113,7 @@ dyndolod.info's Help/Clean-Save explains when a clean save is needed. It says th
 **Clean save, with DevBench:**
 1. Your newest save is loaded (never one the runner made) and left for a full minute.
 2. DynDOLOD is switched off by its own menu's call, then 30 seconds.
-3. You are taken off a horse and out of a fight.
+3. You are taken off a horse and out of a fight. A werewolf or vampire lord form, a dragon in flight, a conversation, a menu or a scene is waited out first; a form or a mount that does not end stops the step and says so.
 4. Where you stand is noted, and you and your followers go to the QASmoke test cell.
 5. It saves there and the game closes.
 6. Every old output is switched off.
@@ -220,6 +220,7 @@ The window is not needed for any of these:
 "Skyrim Utility Patcher.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
 "Skyrim Utility Patcher.exe" updates --setup <file>            the tools' newest versions
 "Skyrim Utility Patcher.exe" restore [--setup <file>]          put back a run that did not finish
+"Skyrim Utility Patcher.exe" undo --setup <file>               undo the setup's last run
 "Skyrim Utility Patcher.exe" stop                              stop the running run now (safely)
 "Skyrim Utility Patcher.exe" stop-after                        stop it after the running step
 "Skyrim Utility Patcher.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
@@ -262,7 +263,7 @@ To remove the program: Settings > **Remove its data** sends all of this (and its
 - It never brings a window to the front and never moves your mouse.
 - It never ends a program it did not start. A program you start from Mod Organizer while a run goes (xEdit, BodySlide) is waited for, and a game it did not start is never closed.
 - It never runs beside another run of itself, a running game or a Mod Organizer download.
-- Before a run it also checks the PC: Mod Organizer and the runner started the same way (both normal, or both as administrator); no second Mod Organizer install open; the plugin limit (254 full plugins, 4096 light ones - `.esl` files and ESL-flagged plugins - counted the way the game counts); a Windows restart waiting for an update; running on battery; folders whose path is so long that a tool could pass Windows' 260-letter limit. It warns about folders that cause trouble - inside Program Files, kept in step by a cloud app, on a network drive - and about Windows' controlled folder access.
+- Before a run it also checks the PC: Mod Organizer and the runner started the same way (both normal, or both as administrator); no second Mod Organizer install open; the plugin limit (254 full plugins, 4096 light ones - `.esl` files and ESL-flagged plugins - counted the way the game counts); a Windows restart waiting for an update; running on battery; folders whose path is so long that a tool could pass Windows' 260-letter limit. It warns about folders that cause trouble - inside Program Files, kept in step by a cloud app, on a network drive - and about Windows' controlled folder access. It also warns when DynDOLOD's, Occlusion's or PGPatcher's PG_ plugin is not where its own guide says it loads.
 - A tool it stops is stopped by the process it started, never by name.
 - It never fights you in Mod Organizer: while you use the Mod Organizer the run works with, it waits instead of closing it under you; if your own Mod Organizer is open, it waits for it (up to 30 minutes); every mod you tick, untick or install during a run is kept as you left it (the outputs the run makes stay its own).
 - A failed or stopped run leaves no empty output behind: an output it made that holds nothing but its meta.ini leaves the mod list, its folder moved into the run's backup.
@@ -287,9 +288,11 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 
 ## Troubleshooting
 
+- **A problem inside one tool.** Run that tool by hand first. If it does the same, report it to that tool's author; if it only happens through this program, report it here.
 - **Check (F5) names a problem.** Fix what it names; nothing has changed yet.
 - **A step failed.** Its old output is back and the run's log says why: **History** > the run > **Open its folder** > `log.txt`.
 - **The PC crashed mid-run.** Start the program and press **Put my profile back**.
+- **The run finished but you want the old outputs back.** History > pick the run > **Undo this run** (only the last run that changed that profile or those outputs): each output and your mod and plugin lists go back as they were before it, the mods you ticked, unticked or installed since stay as you left them (a change of order goes back with the lists), and the run's outputs stay in its backup under `undone`.
 - **A tool's settings look wrong.** Learn them again (Settings > the step > **Learn its settings**).
 - **The shader cache rebuilds every run.** Settings > Shader caches; a rebuild only happens when the shader mod, its settings, a shader feature mod or the game changed. A compile at the save-to-play start means the cache was out of date.
 - **A tool asks something the runner does not know.** The step stops and shows the question: answer it in the tool once (or learn its settings), then run again.
