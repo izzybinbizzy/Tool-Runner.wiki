@@ -46,7 +46,7 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
 
 1. Unpack the zip anywhere outside the game folder and outside Mod Organizer, for example next to DynDOLOD and xLODGen.
 2. Start `Skyrim Utility Patcher.exe` on its own. Do not add it to Mod Organizer's Executables list: it closes and starts Mod Organizer itself between steps.
-3. **New setup** (Ctrl+N): pick `ModOrganizer.exe`, its instance and the profile. The steps are found from the Executables list and put in the default order; a tool you do not have is left out. Outputs are named `<output> - <profile>` (for example `DynDOLOD Output - My Profile`), so every profile keeps its own.
+3. **New setup** (Ctrl+N): pick `ModOrganizer.exe`, its instance and the profile. The steps are found from the Executables list and put in the default order; a tool you do not have is left out. **Find my tools** says which tools the list holds, which are on your PC but not listed, and where to get the rest, and adds the ones it found to the list (with Mod Organizer closed). Outputs are named `<output> - <profile>` (for example `DynDOLOD Output - My Profile`), so every profile keeps its own.
 4. **Settings** (Ctrl+,): pick each step and press **Learn its settings (opens its own window)** (see [Each tool's own settings](#each-tools-own-settings)).
 5. **Check** (F5). When it is clean, press **Start** (Ctrl+Enter).
 
@@ -78,6 +78,7 @@ The default order (from dyndolod.info and the Landscape Fixer and PGPatcher page
 | 1 | `shaders` | Shader caches | The game builds each shader mod's cache at its main menu. Only rebuilt when the shader mod, its settings, a shader feature mod or the game changed (Settings). |
 | 2 | `cleansave` | Clean save | DynDOLOD's clean save, in game. Off in a new setup. |
 | 3 | `wryebash` | Wrye Bash | Guided: the window asks you to build the Bashed Patch and press Done, then files the patch into its own mod. Off in a new setup. |
+| - | `easynpc`, `upf`, `smash`, `reqtificator` | EasyNPC, zEdit's patchers, Mator Smash, ReqTificator | Guided the same way, each only where Mod Organizer's list holds it, and off in a new setup. The first three go before Wrye Bash, ReqTificator after Synthesis. |
 | 4 | `synthesis` | Synthesis | Your saved Synthesis pipeline. |
 | 5 | `landscapefixer` | Landscape Fixer | Before PGPatcher, xLODGen, TexGen and DynDOLOD (its author's order). It replaced SnowFixer and AutoBlend, which are not supported. |
 | 6 | `pgpatcher` | PGPatcher | Before TexGen, TreeLODGen and DynDOLOD. |
@@ -221,6 +222,9 @@ The window is not needed for any of these:
 "Skyrim Utility Patcher.exe" updates --setup <file>            the tools' newest versions
 "Skyrim Utility Patcher.exe" restore [--setup <file>]          put back a run that did not finish
 "Skyrim Utility Patcher.exe" undo --setup <file>               undo the setup's last run
+"Skyrim Utility Patcher.exe" tools --mo2 <ModOrganizer.exe> [--instance <folder>] [--add]   which tools it finds; --add puts the found ones in the list
+"Skyrim Utility Patcher.exe" test-tools --setup <file>          each tool opened to the window a run presses; nothing pressed
+"Skyrim Utility Patcher.exe" addon-check <file>                 what is wrong with an add-on file, in plain words
 "Skyrim Utility Patcher.exe" stop                              stop the running run now (safely)
 "Skyrim Utility Patcher.exe" stop-after                        stop it after the running step
 "Skyrim Utility Patcher.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
@@ -267,7 +271,10 @@ To remove the program: Settings > **Remove its data** sends all of this (and its
 - A tool it stops is stopped by the process it started, never by name.
 - It never fights you in Mod Organizer: while you use the Mod Organizer the run works with, it waits instead of closing it under you; if your own Mod Organizer is open, it waits for it (up to 30 minutes); every mod you tick, untick or install during a run is kept as you left it (the outputs the run makes stay its own).
 - A failed or stopped run leaves no empty output behind: an output it made that holds nothing but its meta.ini leaves the mod list, its folder moved into the run's backup.
-- Windows' own message boxes are answered in any language. Mod Organizer's and the game's questions are read by their English wording; in another language the step stops and shows the question instead of guessing.
+- It works in any language. Windows' buttons are known by their ids and Mod Organizer's by where they stand; in another language Mod Organizer's close questions are answered by what it is doing, and a download or a program of yours is never closed under. The game's load boxes are read in its own words, from its own files. Mod Organizer's "lost a request" and "already running" boxes in another language are left for you and named at the wait's limit.
+- Root Builder: a step allows for its build, and Mod Organizer is not closed before it has cleared its files. Settings offers our add-on, Root Builder Profiles, where you have Root Builder.
+- A tool's update can rename or move what this program presses. The check says when a tool is newer than the version this release was proven with, and **Test my tools** in Settings opens each tool to the window a run presses and looks for what it would press, with nothing pressed.
+- Settings also offers an entry in Mod Organizer's Tools menu, and an option to run the game steps in a small, muted window (your game settings go back after each step).
 - An older output of the same tool still ticked is named before the run: a new output starts at the bottom of Mod Organizer's left pane, so an old copy higher up would win over it.
 - It goes online for one thing only - a version number: at most once a day its own download page (Nexus or GitHub) is asked for its newest version (Settings can turn it off), and **Check its tools for updates** asks each tool's page. No account, no tracking. A bug report is a file you attach yourself.
 - Built for long sessions: every process, Windows handle and web connection it opens is released, nothing it keeps in memory grows without a limit, and a leak test runs every loop it repeats thousands of times on every change.
@@ -301,6 +308,38 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 - **Landscape Fixer did not start its run.** The failure quotes Landscape Fixer's own status line (no game folder, no profile ...); fix that in its window once, then run again.
 
 **Bug reports:** History > pick the run > **Make a bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - your Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Skyrim-Utility-Patcher/issues) or a post in the Nexus Bugs tab.
+
+## Translating the window
+
+A language is one file, `Languages\\<its name>.json` in the data folder: each English text and its translation. **Settings > THE WINDOW'S LANGUAGE > Make a language file** writes the texts the window shows now; press it again with other panels open to add theirs. What a file leaves out stays English, and text that changes with a run stays English too. Pick the language in Settings; it applies at the next start.
+
+## Add-ons: for modders
+
+You can add your patcher with one file in your own mod, with no code of yours loaded into the program. Put a `.json` file in a folder called `Skyrim Utility Patcher` in your mod's own folder:
+
+```json
+{
+  "schema": 1,
+  "name": "My Patcher",
+  "author": "Your name",
+  "page": "https://www.nexusmods.com/skyrimspecialedition/mods/00000",
+  "program": "tools/MyPatcher.exe",
+  "arguments": "--auto",
+  "output": "My Patcher Output",
+  "minutes": 30,
+  "makes": "MyPatch.esp",
+  "after": "synthesis"
+}
+```
+
+- `name`, `author`, `program` and `output` are needed, and `schema` is 1.
+- `program`: an `.exe` inside your mod, written from your mod's folder. It must run by itself and end by itself, with exit code 0 when it worked: a run has nobody at the PC. `arguments` are what it needs for that.
+- `output`: names the mod your files go into, as every output is named (`My Patcher Output - My Profile`). What your tool writes through Mod Organizer lands in its overwrite folder, and goes from there into that mod.
+- `makes` (optional): a file your tool must write, from the game's Data folder. A run without it counts as failed and the old output comes back.
+- `minutes` (optional, 60 if left out): how long it may take.
+- `before` / `after` (optional): the step it goes before or after, by its key (see The steps). If you name neither, it goes before TexGen, so the LOD tools see what it made.
+
+The player sees what your file will start and allows it once in Settings > ADD-ONS, and is asked again if your file changes. **Check my add-on file** there, or `"Skyrim Utility Patcher.exe" addon-check <file>`, says in plain words what is wrong with it.
 
 ## Credits and license
 
