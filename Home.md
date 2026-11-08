@@ -58,18 +58,20 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
   - Alt+Up / Alt+Down moves it.
 - **Right:** the running step, its time left, the tool's own progress and plain messages.
 - **Start and Stop:** always in the same place.
-  - **Stop now** ends the running tool and puts everything back (under a minute).
+  - **Stop now** ends every program the run started at once and puts everything back (under a minute).
   - **Stop after this step** lets the step finish first.
 - **History** (Ctrl+H): every past run with its steps, times, notes and log; **Open its folder**.
 - **Run again from <step>:** shown when the last run failed or was stopped - starts it again at the step that did not finish; the steps before it are not run again.
 - **Queue:** run several setups one after another. Tick them, put them in order, and choose whether a failed run ends the queue or the next setup starts anyway (a stopped run always ends it).
 - **What MO2 changed** (Ctrl+M): every mod added to or removed from Mod Organizer, and in each profile every mod added, removed, ticked, unticked or moved (and into which section), with when and whether a run did it. **Look now** notes the current state.
 - **Alerts** when a run ends: a Windows notification and a sound (on), a taskbar flash (off). The window never pulls itself or any tool to the front.
-- **Closing the window never stops a run.** Open it again to watch.
+- **Closing the window during a run asks first:** stop the run and close (the window closes once your profile is back), or keep the window open. Nothing keeps running after the window is gone.
+- **Each step's last run:** pick a step to see when it last ran, how it ended and whether its output still matches your load order. The log shows the run step by step in plain words; tick **Detailed** for every line.
+- **For every player:** the keyboard alone works everywhere (Tab, the arrow keys, Space, Esc closes a panel, Ctrl+F finds a setting), and screen readers (Narrator, NVDA, JAWS) hear what changes - the running step, a step waiting for you, the result - and each step with its state. The title bar and the taskbar button show the running step and its progress. Settings > The window's look has a High contrast look (followed by itself while Windows has high contrast on), a color-blind safe look and a bigger text size; the window fits small screens.
 
 ## The steps
 
-The default order (from dyndolod.info and the SnowFixer, AutoBlend and PGPatcher pages):
+The default order (from dyndolod.info and the Landscape Fixer and PGPatcher pages):
 
 | # | key | step | notes |
 |---|---|---|---|
@@ -77,25 +79,24 @@ The default order (from dyndolod.info and the SnowFixer, AutoBlend and PGPatcher
 | 2 | `cleansave` | Clean save | DynDOLOD's clean save, in game. Off in a new setup. |
 | 3 | `wryebash` | Wrye Bash | Guided: the window asks you to build the Bashed Patch and press Done, then files the patch into its own mod. Off in a new setup. |
 | 4 | `synthesis` | Synthesis | Your saved Synthesis pipeline. |
-| 5 | `snowfixer` | SnowFixer | Before AutoBlend and PGPatcher (its author's order). |
-| 6 | `autoblend` | AutoBlend | Before PGPatcher (its author's order). |
-| 7 | `pgpatcher` | PGPatcher | Before TexGen, TreeLODGen and DynDOLOD. |
-| 8 | `xlodgen` | xLODGen | Terrain LOD, before DynDOLOD. |
-| 9 | `acmos` | ACMOS Road Generator | Paints roads into the terrain LOD xLODGen just made. |
-| 10 | `grass` | Grass cache | Faster NGIO, or the game itself. A current grass cache comes before grass LOD. |
-| 11 | `treelodgen` | TreeLODGen | Before TexGen. |
-| 12 | `texgen` | TexGen | Before DynDOLOD / AnvilLOD. |
-| 13 | `dyndolod` | DynDOLOD | After every other patch. |
-| 13 | `anvillod` | AnvilLOD | In place of DynDOLOD. |
-| 14 | `pandora` | Pandora Behaviour Engine+ | |
-| 15 | `playsave` | Save to play | Off in a new setup. |
+| 5 | `landscapefixer` | Landscape Fixer | Before PGPatcher, xLODGen, TexGen and DynDOLOD (its author's order). It replaced SnowFixer and AutoBlend, which are not supported. |
+| 6 | `pgpatcher` | PGPatcher | Before TexGen, TreeLODGen and DynDOLOD. |
+| 7 | `xlodgen` | xLODGen | Terrain LOD, before DynDOLOD. |
+| 8 | `acmos` | ACMOS Road Generator | Paints roads into the terrain LOD xLODGen just made. |
+| 9 | `grass` | Grass cache | Faster NGIO, or the game itself. A current grass cache comes before grass LOD. |
+| 10 | `treelodgen` | TreeLODGen | Before TexGen. |
+| 11 | `texgen` | TexGen | Before DynDOLOD / AnvilLOD. |
+| 12 | `dyndolod` | DynDOLOD | After every other patch. |
+| 12 | `anvillod` | AnvilLOD | In place of DynDOLOD. |
+| 13 | `pandora` | Pandora Behaviour Engine+ | |
+| 14 | `playsave` | Save to play | Off in a new setup. |
 
-A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if it is done, the step goes on; if its window asks a question the runner knows, it is answered; an unknown question stops the step and shows its text.
+A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if it is done, the step goes on; if its window asks a question the runner knows, it is answered; an unknown question stops the step and shows its text. A box or game menu it does not know is never pressed: the step names what was on screen.
 
 **Order rules.** Moving a step so that one of these breaks opens a warning with the reason:
 - clean save before xLODGen;
 - Synthesis and Wrye Bash before DynDOLOD;
-- SnowFixer and AutoBlend before PGPatcher;
+- Landscape Fixer before PGPatcher and DynDOLOD;
 - PGPatcher before TexGen, TreeLODGen and DynDOLOD;
 - xLODGen before ACMOS and DynDOLOD;
 - the grass cache before TexGen and DynDOLOD;
@@ -150,9 +151,15 @@ The runner never draws a tool's options in its own window. Instead:
 | Alerts | notification, sound, taskbar flash | on, on, off |
 | Before / after a run | commands run before the run starts (must succeed) and after it ends | none |
 | Preview before a run | the what-will-happen box | on |
-| Backups kept | runs whose old outputs stay in the backups folder (0 = all) | 5 |
+| Backups kept | runs whose old outputs stay in the backups folder (0 = all); below it, how much room they take and **Keep only the newest now** | 5 |
+| Lower priority | the tools run at a lower priority, so the PC stays smoother | off |
+| After the run | the PC stays on, sleeps or shuts down (a minute's notice with Cancel; only after a run that finished unless set) | stays on |
+| Reminders | while a step waits for you in the game, a reminder every so many minutes | off |
+| Character | the character whose saves the in-game steps load (the characters with saves are listed under it); a save of another character is never loaded - a named one is refused with both names, an earlier clean save of another character is passed over | your newest save |
 | What MO2 changed | profiles and mod-name beginnings to leave out of that view | none |
-| The window's look | a theme, applied at once (a copy of `Theme template.json` in the Themes folder; every value says where it shows) | built-in |
+| Share this setup | writes a copy another player can import: steps and options, with every path of your PC, its Mod Organizer and backup folder and its before / after commands taken out (names masked, in the file name too); a PGPatcher settings set it names is listed for the other player to make | - |
+| New versions of this program | at most once a day, when the window opens, its download page is asked for the newest version; a newer one shows a bar with its download page and **Not now** | on |
+| The window's look | a theme, applied at once (a copy of `Theme template.json` in the Themes folder; every value says where it shows) - the title bar, border and error box take its colors too (Windows 11) | built-in |
 
 ## The setup file
 
@@ -217,6 +224,8 @@ The window is not needed for any of these:
 "Skyrim Utility Patcher.exe" stop-after                        stop it after the running step
 "Skyrim Utility Patcher.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
 "Skyrim Utility Patcher.exe" import --file <setup file> [--name <name>]   a setup file copied into the Setups folder
+"Skyrim Utility Patcher.exe" bugreport [--setup <file>]        one zip for a bug report (that setup's last run), names masked
+"Skyrim Utility Patcher.exe" share --setup <file> [--out <folder>]   a copy of the setup to share (paths and commands taken out)
 ```
 
 Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
@@ -239,8 +248,13 @@ Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 - `Scratch\` - tools' working output before it is filed
 - `Themes\` - `Theme template.json` and your themes
 - `MO2 Changes\` - the What MO2 changed history (the last 10,000 changes)
+- `Bug reports\` - the zips **Make a bug report** writes
+- `Shared setups\` - the copies **Share this setup** writes
+- `new version.json` - when it last asked for the newest version, and a version you set aside
 
-To remove the program, delete its folder; nothing is installed anywhere else.
+Each setup keeps its newest 100 run records. FasterNGIO's grass route needs a folder path with no space, so it works in `ProgramData\SkyrimUtilityPatcher`.
+
+To remove the program: Settings > **Remove its data** sends all of this (and its run backups and its ProgramData folder) to the Recycle Bin after a list of exactly what goes - your setups kept if you want; then delete the program. The output mods stay in Mod Organizer.
 
 ## Safety
 
@@ -250,7 +264,12 @@ To remove the program, delete its folder; nothing is installed anywhere else.
 - It never runs beside another run of itself, a running game or a Mod Organizer download.
 - Before a run it also checks the PC: Mod Organizer and the runner started the same way (both normal, or both as administrator); no second Mod Organizer install open; the plugin limit (254 full plugins, 4096 light ones - `.esl` files and ESL-flagged plugins - counted the way the game counts); a Windows restart waiting for an update; running on battery; folders whose path is so long that a tool could pass Windows' 260-letter limit. It warns about folders that cause trouble - inside Program Files, kept in step by a cloud app, on a network drive - and about Windows' controlled folder access.
 - A tool it stops is stopped by the process it started, never by name.
+- It never fights you in Mod Organizer: while you use the Mod Organizer the run works with, it waits instead of closing it under you; if your own Mod Organizer is open, it waits for it (up to 30 minutes); every mod you tick, untick or install during a run is kept as you left it (the outputs the run makes stay its own).
+- A failed or stopped run leaves no empty output behind: an output it made that holds nothing but its meta.ini leaves the mod list, its folder moved into the run's backup.
 - Windows' own message boxes are answered in any language. Mod Organizer's and the game's questions are read by their English wording; in another language the step stops and shows the question instead of guessing.
+- An older output of the same tool still ticked is named before the run: a new output starts at the bottom of Mod Organizer's left pane, so an old copy higher up would win over it.
+- It goes online for one thing only - a version number: at most once a day its own download page (Nexus or GitHub) is asked for its newest version (Settings can turn it off), and **Check its tools for updates** asks each tool's page. No account, no tracking. A bug report is a file you attach yourself.
+- Built for long sessions: every process, Windows handle and web connection it opens is released, nothing it keeps in memory grows without a limit, and a leak test runs every loop it repeats thousands of times on every change.
 
 ## Mod Organizer and game troubles it handles
 
@@ -274,8 +293,11 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 - **A tool's settings look wrong.** Learn them again (Settings > the step > **Learn its settings**).
 - **The shader cache rebuilds every run.** Settings > Shader caches; a rebuild only happens when the shader mod, its settings, a shader feature mod or the game changed. A compile at the save-to-play start means the cache was out of date.
 - **A tool asks something the runner does not know.** The step stops and shows the question: answer it in the tool once (or learn its settings), then run again.
+- **A tool never started.** The failure names what Mod Organizer showed and wrote in its log when it was asked to start it.
+- **The game closed during an in-game step.** The failure names the crash log your crash logger wrote (Crash Logger, Trainwreck, .NET Script Framework).
+- **Landscape Fixer did not start its run.** The failure quotes Landscape Fixer's own status line (no game folder, no profile ...); fix that in its window once, then run again.
 
-**Bug reports:** the Bugs tab on the Nexus page, with the run's `log.txt`, the step and the tool's version.
+**Bug reports:** History > pick the run > **Make a bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - your Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Skyrim-Utility-Patcher/issues) or a post in the Nexus Bugs tab.
 
 ## Credits and license
 
@@ -283,7 +305,7 @@ The tools it runs belong to their authors; Skyrim Utility Patcher only starts th
 
 - DynDOLOD, TexGen and xLODGen - sheson
 - PGPatcher - hakasapl and its contributors
-- Snow Fixer, AutoBlend and TreeLODGen - Cl3mus
+- Landscape Fixer and TreeLODGen - Cl3mus
 - ACMOS Road Generator - DoubleYou
 - Faster NGIO Grass Cache - hanotak
 - AnvilLOD - Julio005
@@ -292,5 +314,14 @@ The tools it runs belong to their authors; Skyrim Utility Patcher only starts th
 - Wrye Bash - the Wrye Bash team
 - DevBench - alandtse
 - Mod Organizer 2 - the Mod Organizer 2 team
+
+Landscape Fixer's source (Cl3mus, GPL-3.0) was read to follow it the way it works; nothing of its code is in the program. The window's accent brushes are generated from WPF's own theme files (MIT license, the .NET Foundation).
+
+Ideas from other tools, each written fresh - no code of theirs is in it:
+
+- PGPatcher (hakasapl, GPL-3.0) - an output holding only meta.ini counts as empty; the old output is touched only once everything else is ready.
+- Cl3mus's tools (GPL-3.0) - the run order, and one dedicated output per tool.
+- Synthesis (the Mutagen team, GPL-3.0) - its programs end with it, as Stop now ends every program a run started.
+- DynDOLOD (sheson, its public help pages) - no generated output active while generating, and the clean-save rules.
 
 Built on Microsoft .NET and System.Management (MIT). Skyrim Utility Patcher is GPL-3.0-or-later.
