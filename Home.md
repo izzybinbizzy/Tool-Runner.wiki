@@ -31,7 +31,7 @@ Skyrim Utility Patcher runs the generators of a Mod Organizer 2 setup for Skyrim
    - the load order is put back byte for byte.
 5. **The end.** The load order is as before, plus this run's outputs (on), minus the mods they replace (off).
 
-A run keeps a record (`journal.json` in its run folder). If the PC crashes or loses power mid-run, the next start offers **Put my profile back**, and everything is restored from that record.
+A run keeps a record (`journal.json` in its run folder). If the PC crashes or loses power mid-run, the next start offers **Put my profile back**, and everything is restored from that record - keeping what you ticked, unticked or installed in Mod Organizer during the run or since.
 
 ## Install and first run
 
@@ -67,7 +67,7 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
 - **Alerts** when a run ends: a Windows notification and a sound (on), a taskbar flash (off). The window never pulls itself or any tool to the front.
 - **Closing the window during a run asks first:** stop the run and close (the window closes once your profile is back), or keep the window open. Nothing keeps running after the window is gone.
 - **Each step's last run:** pick a step to see when it last ran, how it ended and whether its output still matches your load order. The log shows the run step by step in plain words; tick **Detailed** for every line.
-- **For every player:** the keyboard alone works everywhere (Tab, the arrow keys, Space, Esc closes a panel, Ctrl+F finds a setting), and screen readers (Narrator, NVDA, JAWS) hear what changes - the running step, a step waiting for you, the result - and each step with its state. The title bar and the taskbar button show the running step and its progress. Settings > The window's look has a High contrast look (followed by itself while Windows has high contrast on), a color-blind safe look and a bigger text size; the window fits small screens.
+- **For every player:** the keyboard alone works everywhere (Tab, the arrow keys, Space, Esc closes a panel, Ctrl+F finds a setting and names the other steps whose settings hold the word), and screen readers (Narrator, NVDA, JAWS) hear what changes - the running step, a step waiting for you, the result - and each step with its state. The title bar and the taskbar button show the running step and its progress. Settings > The window's look has a High contrast look (followed by itself while Windows has high contrast on), a color-blind safe look and a bigger text size; the window fits small screens.
 
 ## The steps
 
