@@ -1,6 +1,6 @@
-# Skyrim Utility Patcher - the guide
+# Tool Runner - the guide
 
-Skyrim Utility Patcher runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (shader caches, DynDOLOD's clean save, Synthesis, PGPatcher, the LOD tools, Pandora and more) in the right order, unattended, and puts your profile back exactly as it was. This page is the full guide; the [README](https://github.com/izzybinbizzy/Skyrim-Utility-Patcher#readme) is the short version.
+Tool Runner runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (shader caches, DynDOLOD's clean save, Synthesis, PGPatcher, the LOD tools, Pandora and more) in the right order, unattended, and puts your profile back exactly as it was. This page is the full guide; the [README](https://github.com/izzybinbizzy/Tool-Runner#readme) is the short version.
 
 **Contents:**
 - [What a run does](#what-a-run-does)
@@ -15,6 +15,7 @@ Skyrim Utility Patcher runs the generators of a Mod Organizer 2 setup for Skyrim
 - [Where it keeps its files](#where-it-keeps-its-files)
 - [Safety](#safety)
 - [Troubleshooting](#troubleshooting)
+- [If a start is refused or a run stops](#if-a-start-is-refused-or-a-run-stops)
 - [Credits and license](#credits-and-license)
 
 ---
@@ -22,7 +23,7 @@ Skyrim Utility Patcher runs the generators of a Mod Organizer 2 setup for Skyrim
 ## What a run does
 
 1. **Checks.** Every tool and setting is checked before anything changes: the tools are there, DynDOLOD is not unpacked over an older version and is in Expert mode, there is enough disk space, no game or download is running. A blocking problem stops the run with nothing changed.
-2. **Preview.** It shows what will happen: the tools in order, every mod it switches off and why ("made by X", "replaced by X", "<plugin> needs <master> from <mod>"), the mods it replaces for good, when the game starts, and about how long it takes. Nothing changes until you press Start.
+2. **Preview.** It shows what will happen: the tools in order, every mod it switches off and why ("made by X", "replaced by X", "<plugin> needs <master> from <mod>"), the mods it replaces for good, when the game starts, about how long it takes, and the room it takes on each disk. Nothing changes until you press Start. **Dry run** (Ctrl+D) shows the same together with the check, with nothing started; a start that would be refused says why and what to do.
 3. **Every output off.** The outputs of every step that will run are switched off before the first tool (plus every mod whose plugin needs one of them), so no tool ever reads its own or a later tool's old output.
 4. **Each step in order.** For each step:
    - the old output is set aside in the run's backup;
@@ -45,10 +46,12 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
 - optional: [DevBench](https://www.nexusmods.com/skyrimspecialedition/mods/181326)
 
 1. Unpack the zip anywhere outside the game folder and outside Mod Organizer, for example next to DynDOLOD and xLODGen.
-2. Start `Skyrim Utility Patcher.exe` on its own. Do not add it to Mod Organizer's Executables list: it closes and starts Mod Organizer itself between steps.
+2. Start `Tool Runner.exe` on its own. Do not add it to Mod Organizer's Executables list: it closes and starts Mod Organizer itself between steps.
 3. **New setup** (Ctrl+N): pick `ModOrganizer.exe`, its instance and the profile. The steps are found from the Executables list and put in the default order; a tool you do not have is left out. **Find my tools** says which tools the list holds, which are on your PC but not listed, and where to get the rest, and adds the ones it found to the list (with Mod Organizer closed). Outputs are named `<output> - <profile>` (for example `DynDOLOD Output - My Profile`), so every profile keeps its own.
 4. **Settings** (Ctrl+,): pick each step and press **Learn its settings (opens its own window)** (see [Each tool's own settings](#each-tools-own-settings)).
-5. **Check** (F5). When it is clean, press **Start** (Ctrl+Enter).
+5. **Check** (F5). When it is clean, press **Dry run** (Ctrl+D) to see what a run would do, then **Start** (Ctrl+Enter).
+
+The **GETTING STARTED** card in the window walks through the same steps until a setup has run once.
 
 ## The window
 
@@ -60,6 +63,8 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
 - **Start and Stop:** always in the same place.
   - **Stop now** ends every program the run started at once and puts everything back (under a minute).
   - **Stop after this step** lets the step finish first.
+- **When a run ends** it is summed up under its title: which steps finished, why one did not and what to do about it, what it built and how big, what took longest, and what to do next. The plain log ends with the same lines.
+- **Safe to close:** the light at the bottom says so. Closing during a run stops the run cleanly first; a put-back, an undo or a tool opened from Settings is never cut off - the window waits and then closes by itself.
 - **History** (Ctrl+H): every past run with its steps, times, notes and log; **Open its folder**.
 - **Run again from <step>:** shown when the last run failed or was stopped - starts it again at the step that did not finish; the steps before it are not run again.
 - **Queue:** run several setups one after another. Tick them, put them in order, and choose whether a failed run ends the queue or the next setup starts anyway (a stopped run always ends it).
@@ -77,6 +82,7 @@ The default order (from dyndolod.info and the Landscape Fixer and PGPatcher page
 |---|---|---|---|
 | 1 | `shaders` | Shader caches | The game builds each shader mod's cache at its main menu. Only rebuilt when the shader mod, its settings, a shader feature mod or the game changed (Settings). |
 | 2 | `cleansave` | Clean save | DynDOLOD's clean save, in game. Off in a new setup. |
+| - | `loot` | LOOT sort | Your plugins sorted the way Mod Organizer's Sort button does, so every tool builds on that order. The new order stays; Undo the last run takes it back. It fetches LOOT's own masterlist as the Sort button does (with no internet it uses the copy it has). Off in a new setup. |
 | 3 | `wryebash` | Wrye Bash | Guided: the window asks you to build the Bashed Patch and press Done, then files the patch into its own mod. Off in a new setup. |
 | - | `easynpc`, `upf`, `smash`, `reqtificator` | EasyNPC, zEdit's patchers, Mator Smash, ReqTificator | Guided the same way, each only where Mod Organizer's list holds it, and off in a new setup. The first three go before Wrye Bash, ReqTificator after Synthesis. |
 | 4 | `synthesis` | Synthesis | Your saved Synthesis pipeline. |
@@ -126,7 +132,7 @@ Only DynDOLOD's *generated* output is switched off; DynDOLOD DLL NG, its Resourc
 1. The clean save is loaded with every new output on and left a full minute.
 2. You and your followers are taken back to the spot you stood on.
 3. DynDOLOD is switched on again.
-4. It saves as `Skyrim Utility Patcher - ready to play`. Load that save to play.
+4. It saves as `Tool Runner - ready to play`. Load that save to play.
 
 **Without DevBench**, both are guided: the window says each in-game step ("note exactly where you are", "go back to the place you noted") and waits for **Done**.
 
@@ -149,6 +155,7 @@ The runner never draws a tool's options in its own window. Instead:
 | Shader caches | rebuild when changed / every run / never | when changed |
 | Idle time | minutes a tool may sit with no work before it is checked | 2 |
 | Free disk space | GB a run needs before it starts | 20 |
+| Stop a run that will not fit | the room a run takes is worked out per disk from each output's size when it was last built (one more copy of every output it remakes, where its tool writes it and where its old one is kept); a run that will not fit is not started. Off: it is only told | on |
 | Alerts | notification, sound, taskbar flash | on, on, off |
 | Before / after a run | commands run before the run starts (must succeed) and after it ends | none |
 | Preview before a run | the what-will-happen box | on |
@@ -160,11 +167,12 @@ The runner never draws a tool's options in its own window. Instead:
 | What MO2 changed | profiles and mod-name beginnings to leave out of that view | none |
 | Share this setup | writes a copy another player can import: steps and options, with every path of your PC, its Mod Organizer and backup folder and its before / after commands taken out (names masked, in the file name too); a PGPatcher settings set it names is listed for the other player to make | - |
 | New versions of this program | at most once a day, when the window opens, its download page is asked for the newest version; a newer one shows a bar with its download page and **Not now** | on |
-| The window's look | a theme, applied at once (a copy of `Theme template.json` in the Themes folder; every value says where it shows) - the title bar, border and error box take its colors too (Windows 11) | built-in |
+| Themes (Ctrl+T) | eleven looks, light and dark, each a card in its own colors, with High contrast and a color-blind safe look; one click uses a look at once in every window. **New theme from the one in use** writes a copy into the Themes folder to change (every value says where it shows) - the title bar, border and error box take its colors too (Windows 11). The text size is there as well | white and blue |
+| Draw with the graphics card | the window is drawn without it, which keeps it small in memory; this tick (Settings > The window's look) draws it with the graphics card from the next start | off |
 
 ## The setup file
 
-Each setup is a JSON file in `Skyrim Utility Patcher Data\Setups\`. The window writes it; you rarely need to open it. Unknown keys are kept as they are.
+Each setup is a JSON file in `Tool Runner Data\Setups\`. The window writes it; you rarely need to open it. Unknown keys are kept as they are.
 
 **Top level:**
 
@@ -175,7 +183,7 @@ Each setup is a JSON file in `Skyrim Utility Patcher Data\Setups\`. The window w
 | `backups`, `scratch` | where old outputs are kept and where tools write before their output is filed |
 | `outputPattern` | how outputs are named (`{output} - {profile}`) |
 | `shaderRebuild` | `whenChanged`, `always` or `never` |
-| `idleMinutes`, `minFreeGb`, `keepBackups` | the settings above |
+| `idleMinutes`, `minFreeGb`, `keepBackups`, `diskForecastStops` | the settings above |
 | `alerts` | `notification`, `sound`, `flash` |
 | `beforeRun`, `afterRun` | commands, one per line |
 | `lodOutputs` | the LOD outputs switched off while the LOD tools run |
@@ -203,7 +211,7 @@ Each setup is a JSON file in `Skyrim Utility Patcher Data\Setups\`. The window w
 | `shaders` | `caches` (each: `shader_mod`, `output_mod`, optional `settings_mod`), `launch_executable` |
 | `cleansave` | `interior_cell` (QASmoke), `wait_s` (60), `dyndolod_wait_s` (30), `dyndolod_off`, `save` (a save to load instead of your newest), `launch_executable` |
 | `wryebash` | `patch` (the patch file's name) |
-| `acmos` | `reads` (the LOD folder it paints), `then_move_to_mod` |
+| `acmos` | `reads` (the LOD folder it paints), `then_move_to_mod`, `hidden` (false: it runs in the open instead of where it never shows) |
 | `grass` | `by` (`fasterngio` or `game`), `fasterngio_exe` |
 | `treelodgen` | `exe`, `dyndolod` (DynDOLOD's folder) |
 | `playsave` | `launch_executable`, `save` |
@@ -213,39 +221,45 @@ Each setup is a JSON file in `Skyrim Utility Patcher Data\Setups\`. The window w
 The window is not needed for any of these:
 
 ```
-"Skyrim Utility Patcher.exe" run --setup <file> [--only <step> | --from <step> | --until <step>]
-"Skyrim Utility Patcher.exe" retry --setup <file>              the last run again, from the step that did not finish
-"Skyrim Utility Patcher.exe" queue --setup <file> --setup <file> ... [--keep-going]   several setups, one after another
-"Skyrim Utility Patcher.exe" check --setup <file>              the checks Start runs, nothing changed
-"Skyrim Utility Patcher.exe" preview --setup <file>            what a run would do, nothing changed
-"Skyrim Utility Patcher.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
-"Skyrim Utility Patcher.exe" updates --setup <file>            the tools' newest versions
-"Skyrim Utility Patcher.exe" restore [--setup <file>]          put back a run that did not finish
-"Skyrim Utility Patcher.exe" undo --setup <file>               undo the setup's last run
-"Skyrim Utility Patcher.exe" tools --mo2 <ModOrganizer.exe> [--instance <folder>] [--add]   which tools it finds; --add puts the found ones in the list
-"Skyrim Utility Patcher.exe" test-tools --setup <file>          each tool opened to the window a run presses; nothing pressed
-"Skyrim Utility Patcher.exe" addon-check <file>                 what is wrong with an add-on file, in plain words
-"Skyrim Utility Patcher.exe" stop                              stop the running run now (safely)
-"Skyrim Utility Patcher.exe" stop-after                        stop it after the running step
-"Skyrim Utility Patcher.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
-"Skyrim Utility Patcher.exe" import --file <setup file> [--name <name>]   a setup file copied into the Setups folder
-"Skyrim Utility Patcher.exe" bugreport [--setup <file>]        one zip for a bug report (that setup's last run), names masked
-"Skyrim Utility Patcher.exe" share --setup <file> [--out <folder>]   a copy of the setup to share (paths and commands taken out)
+"Tool Runner.exe" run --setup <file> [--only <step> | --from <step> | --until <step>]
+"Tool Runner.exe" retry --setup <file>              the last run again, from the step that did not finish
+"Tool Runner.exe" queue --setup <file> --setup <file> ... [--keep-going]   several setups, one after another
+"Tool Runner.exe" check --setup <file>              the checks Start runs, nothing changed
+"Tool Runner.exe" preview --setup <file>            what a run would do, nothing changed
+"Tool Runner.exe" dryrun --setup <file> [--only <step> | --from <step> | --until <step>]   everything a start would meet and then do; nothing started
+"Tool Runner.exe" status [--setup <file>]           what is going right now
+"Tool Runner.exe" catalog                           everything it refuses or fails on: its code, what it means, what to do
+"Tool Runner.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
+"Tool Runner.exe" updates --setup <file>            the tools' newest versions
+"Tool Runner.exe" restore [--setup <file>]          put back a run that did not finish
+"Tool Runner.exe" undo --setup <file>               undo the setup's last run
+"Tool Runner.exe" tools --mo2 <ModOrganizer.exe> [--instance <folder>] [--add]   which tools it finds; --add puts the found ones in the list
+"Tool Runner.exe" test-tools --setup <file>          each tool opened to the window a run presses; nothing pressed
+"Tool Runner.exe" addon-check <file>                 what is wrong with an add-on file, in plain words
+"Tool Runner.exe" stop                              stop the running run now (safely)
+"Tool Runner.exe" stop-after                        stop it after the running step
+"Tool Runner.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
+"Tool Runner.exe" import --file <setup file> [--name <name>]   a setup file copied into the Setups folder
+"Tool Runner.exe" bugreport [--setup <file>]        one zip for a bug report (that setup's last run), names masked
+"Tool Runner.exe" share --setup <file> [--out <folder>]   a copy of the setup to share (paths and commands taken out)
 ```
 
 Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 
 | code | meaning |
 |---|---|
-| 0 | finished / clean |
-| 1 | failed / refused |
+| 0 | finished / clean / (`dryrun`) it would start / (`status`) nothing is going |
+| 1 | failed / refused / (`status`) a run was cut off and its profile is not back |
 | 2 | stopped |
 | 3 | wrong arguments |
 | 4 | (`updates`) a tool has a newer version |
+| 5 | (`status`) a run is going |
+
+**For scripts:** `--json` after `run`, `retry`, `check`, `preview`, `dryrun`, `status`, `catalog`, `updates`, `changes` or `tools` prints one JSON object and nothing else. Every object carries `"schema": 1`, `"program"` and `"command"`; names are only ever added under the same schema number. Times are local (`2026-11-12T21:02:10`), sizes are bytes, a step is named by its key and its plain name. A finding that stops a run carries its `code`, what it `means` and its `todo`. `status` gives `state` (`idle`, `running`, `waiting`, `finishing` or `interrupted`), `safeToClose`, the `run` with every step, and the `lastRun`. A command that cannot be carried out answers `{"error": "..."}` with exit code 3.
 
 ## Where it keeps its files
 
-`Skyrim Utility Patcher Data` beside the exe, or `%LOCALAPPDATA%\Skyrim Utility Patcher` when that folder cannot be written:
+`Tool Runner Data` beside the exe, or `%LOCALAPPDATA%\Tool Runner` when that folder cannot be written:
 
 - `Setups\` - your setups
 - `Runs\<run>\` - each run's record (`journal.json`), its `log.txt` and the load-order files from before it; `Runs\current log.txt` mirrors the running run's log
@@ -253,11 +267,12 @@ Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 - `Scratch\` - tools' working output before it is filed
 - `Themes\` - `Theme template.json` and your themes
 - `MO2 Changes\` - the What MO2 changed history (the last 10,000 changes)
-- `Bug reports\` - the zips **Make a bug report** writes
+- `Bug reports\` - the zips **Make a bug report** writes (the newest 10 stay)
+- `crash.txt` - what went wrong inside the program itself, kept to half a megabyte (older notes move to `crash (older).txt`)
 - `Shared setups\` - the copies **Share this setup** writes
 - `new version.json` - when it last asked for the newest version, and a version you set aside
 
-Each setup keeps its newest 100 run records. FasterNGIO's grass route needs a folder path with no space, so it works in `ProgramData\SkyrimUtilityPatcher`.
+Each setup keeps its newest 100 run records, and `output sizes.json` beside the setups remembers how big each output was when it was last built (the forecast of the room a run takes reads it). FasterNGIO's grass route needs a folder path with no space, so it works in `ProgramData\ToolRunner`.
 
 To remove the program: Settings > **Remove its data** sends all of this (and its run backups and its ProgramData folder) to the Recycle Bin after a list of exactly what goes - your setups kept if you want; then delete the program. The output mods stay in Mod Organizer.
 
@@ -296,7 +311,7 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 ## Troubleshooting
 
 - **A problem inside one tool.** Run that tool by hand first. If it does the same, report it to that tool's author; if it only happens through this program, report it here.
-- **Check (F5) names a problem.** Fix what it names; nothing has changed yet.
+- **Check (F5) names a problem.** Fix what it names; nothing has changed yet. Whatever stops a start or a run says what to do about it and carries a code - see [If a start is refused or a run stops](#if-a-start-is-refused-or-a-run-stops).
 - **A step failed.** Its old output is back and the run's log says why: **History** > the run > **Open its folder** > `log.txt`.
 - **The PC crashed mid-run.** Start the program and press **Put my profile back**.
 - **The run finished but you want the old outputs back.** History > pick the run > **Undo this run** (only the last run that changed that profile or those outputs): each output and your mod and plugin lists go back as they were before it, the mods you ticked, unticked or installed since stay as you left them (a change of order goes back with the lists), and the run's outputs stay in its backup under `undone`.
@@ -307,7 +322,100 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 - **The game closed during an in-game step.** The failure names the crash log your crash logger wrote (Crash Logger, Trainwreck, .NET Script Framework).
 - **Landscape Fixer did not start its run.** The failure quotes Landscape Fixer's own status line (no game folder, no profile ...); fix that in its window once, then run again.
 
-**Bug reports:** History > pick the run > **Make a bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - your Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Skyrim-Utility-Patcher/issues) or a post in the Nexus Bugs tab.
+**Bug reports:** History > pick the run > **Make a bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - your Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Tool-Runner/issues) or a post in the Nexus Bugs tab.
+
+## If a start is refused or a run stops
+
+The window, the logs and the command line say what was found and what to do, with a code to quote in a bug report. These are all 64 of them (`"Tool Runner.exe" catalog` prints the same list). A tool's own documented errors (out of memory, a missing master, a broken grass cache file ...) are explained the same way, with the tool's help page.
+
+**A start that was refused (nothing was touched)**
+
+| code | what it means | what to do |
+|---|---|---|
+| TR-101 | Only one run, put-back or look at a tool goes at a time. | Wait for the run that is going, or stop it in the window (Stop now), then start again. |
+| TR-102 | The setup file is damaged or is not a setup. | Open Settings and save the setup again, or bring back a copy from the data folder's "Setup backups". A file edited by hand must stay valid JSON. |
+| TR-103 | The record of the last run cannot be read, so the program cannot tell whether your profile was left half switched. | Look at your profile in Mod Organizer: are the outputs you expect ticked? Then move that run's folder out of the Runs folder and start again. |
+| TR-104 | Another program holds the last run's record for a moment (an antivirus, a backup tool). | Try again in a moment. If it keeps happening, leave the program's data folder out of what that other program scans. |
+| TR-105 | An earlier run was cut off (a crash, a power cut, the PC switched off) and outputs may still be off. | Press "Put my profile back" at the top of the window (command line: restore). Nothing new starts until that is done. |
+| TR-106 | The save steps are left out while the setup is set to a new game. | Untick "New game" beside START to run the clean save or the save to play. |
+| TR-107 | The step asked for is switched off in this setup or is not in it. | Tick the step in the list, or name one of the steps the message lists. |
+| TR-108 | The run was asked to go from a step to one that comes before it. | Name the earlier step first, or move the steps in the list. |
+| TR-109 | Something the check must read could not be read (a drive that is not there, a folder with no access). | Read the reason in the message, make that drive or folder reachable, and press Check (F5) to see that it now passes. |
+| TR-110 | The setup points at a Mod Organizer that is not there (moved, renamed, or on a drive that is not plugged in). | Open Settings and set Mod Organizer's program and its instance folder again, or make a new setup (New setup). |
+| TR-111 | The setup is missing a folder or names one that is not a whole path on this PC. | Open Settings, fill it in with a whole path (like D:\Modding\Backups), and save. |
+| TR-112 | The setup has nothing to run. | Tick at least one step in the list (for a new game the two save steps are left out, so tick a tool as well). |
+| TR-113 | The setup's step list holds a step twice, or one this version does not know. | Make a new setup for the profile (New setup), or take the named step out of the setup file. SnowFixer and AutoBlend were replaced by Landscape Fixer. |
+| TR-114 | A setting that must be a mod's name holds a path or a character Windows does not allow in a folder name. | Open Settings and give the step a plain mod name there (one folder name, no \ / : or ".."). A setup file from someone else should be brought in with the import command, which checks this. |
+| TR-115 | The run's own folder could not be written (the disk is full, or the data folder lost its access). | Free some room on the disk the program's data folder is on, or move the program to a folder you may write in, then start again. |
+| TR-116 | A command this setup runs before or after a run failed. | Open Settings > commands before and after a run, run that command yourself in a command window to see what it says, and fix or remove it. |
+| TR-117 | The run stopped before it switched anything: your mods are as they were. | Read the reason after it. Nothing needs putting back - fix that and start again. |
+
+**The check before a run: the PC, Mod Organizer, the game**
+
+| code | what it means | what to do |
+|---|---|---|
+| TR-201 | The profile this setup was made for is no longer in Mod Organizer (renamed or deleted). | Rename the profile back, or make a new setup for the profile you use now (New setup). |
+| TR-202 | The program is running as one of Mod Organizer's own executables, where it cannot close and open Mod Organizer. | Close it and start it from its own file or shortcut. (Mod Organizer's Tools menu entry is fine: that one starts it on its own.) |
+| TR-203 | Skyrim (or its launcher) is open, and the tools and the in-game steps need the game closed. | Close the game, then start again. |
+| TR-204 | Mod Organizer is in the middle of a download, and closing it would cut the download off. | Let the download finish (or pause it in Mod Organizer's Downloads tab), then start again. |
+| TR-205 | A disk the run writes to has less room than the run needs for its new outputs and for the old ones it keeps. | Free room on that disk, or remove old run backups (Settings > Backups > Keep only the newest now), or point the backups or a tool's output folder at a roomier disk. The floor is the setup's "Free space a run needs" in Settings; with "Stop a run that will not fit on its disks" switched off the forecast is only told. |
+| TR-206 | The setup names a step this version of the program does not have. | Update the program, or untick that step. |
+| TR-207 | A file the step's check needs is locked or missing, or one of its settings holds the wrong kind of value. | Read the file or setting named after it; close the program that holds the file, or correct the setting in Settings > A step. |
+| TR-208 | Steam is changing the game's files right now. | Wait until Steam has finished, then start again. A new game version needs a matching SKSE and plugins before the in-game steps can work. |
+| TR-209 | A Mod Organizer is open that Windows will not let this program look at or close (started as administrator, or by another Windows user). | Close that Mod Organizer yourself, or start both programs the same way (both normally, or both as administrator), then start again. |
+| TR-210 | Mod Organizer is marked "Run this program as an administrator" and this program is not. | Right-click ModOrganizer.exe > Properties > Compatibility and untick it, or start this program as administrator too. |
+| TR-211 | A second Mod Organizer install is open, and a tool could be started in the wrong one. | Close the other Mod Organizer, then start again. |
+| TR-212 | More plugins are switched on than the game can load. | Untick plugins you do not need, or make small ones light (ESL-flag them with xEdit where they allow it), until you are under the limit. |
+
+**The check before a run: a step's own settings and its tool**
+
+| code | what it means | what to do |
+|---|---|---|
+| TR-301 | A step has no place to put what it makes. | Open Settings > A step, pick the step, and fill in its output mod (and its output folder where it has one). A new setup fills these in by itself. |
+| TR-302 | A tool's output folder is one of Mod Organizer's own folders, the game's folder, or the tool's own folder. | Give the step an empty folder of its own outside those (Settings > A step > output folder). |
+| TR-303 | The tool is not in Mod Organizer's Executables list under the name the setup uses, or its entry points at a file that is gone. | Add or correct the tool in Mod Organizer (the gears button > Executables), or let the program add it: New setup > Find my tools. Then press Check (F5). |
+| TR-304 | A tool this step starts directly is not where the setup says. | Open Settings > A step and set the path of the tool's program; download the tool from its own page if you do not have it (Settings > TOOL UPDATES opens each page). |
+| TR-305 | The clean save needs one of your saves, and this profile has none. | Tick "New game" beside START if you will start a new character, or make a save in the game first. |
+| TR-306 | Making the grass cache with the game itself needs a file in the game folder, and this setup does not allow writing there. | Use FasterNGIO for the grass step (Settings > A step > Grass cache), or allow the game-folder file in that step's settings. |
+| TR-307 | The shader cache step names shader mods this profile does not have. | Untick the Shader caches step for this profile, or correct its shader mods in Settings > A step. |
+| TR-308 | A step's setting holds a word it does not know. | Open Settings > A step and pick one of the words the message lists. |
+| TR-309 | DynDOLOD starts in its wizard, and the step needs its Expert window. | Open DynDOLOD_SSE.ini in DynDOLOD's own folder (Edit Scripts\DynDOLOD), set Expert=1, save, and press Check (F5). |
+| TR-310 | PGPatcher's saved settings do not match this profile. | Learn PGPatcher's settings again from its own window (Settings > A step > PGPatcher > Learn its settings), or tick / untick PGLite in Mod Organizer to match. |
+| TR-311 | An add-on step's file is missing, changed, or its mod is switched off. | Tick the add-on's mod in Mod Organizer and look at the add-on again in Settings > ADD-ONS; allow it only if you trust what it starts. |
+| TR-312 | A mod this step names is not in this profile's mod list. | Install the mod or correct its name: in Mod Organizer, or in Settings > A step where the step names it. |
+| TR-313 | A new DynDOLOD was unpacked over the old one, which its author says not to do: TexGen then refuses to start. | Unpack the new version into a new, empty folder (dyndolod.info/Updating), copy your preset and settings files over, point Mod Organizer's Executables entries at it, and press Check (F5). |
+| TR-314 | TreeLODGen makes models only DynDOLOD's Ultra tree LOD uses, and the preset has it off. | Tick Ultra in DynDOLOD's own window and save the preset again, or untick the TreeLODGen step. |
+| TR-315 | The step is set to change DynDOLOD's saved preset, and that file is not where the setting says. | Save a preset from DynDOLOD's own window and name it in Settings > A step > DynDOLOD, or switch the step's terrain underside option off. |
+| TR-316 | AnvilLOD reads DynDOLOD's rule files and does not know where DynDOLOD is. | Set DynDOLOD's folder in Settings > A step > AnvilLOD. |
+| TR-317 | The LOOT sort step runs the LOOT that ships inside Mod Organizer, and it is missing from Mod Organizer's folder. | Reinstall Mod Organizer over itself (it brings its loot folder back), or untick the LOOT sort step. |
+
+**A run that stopped part way**
+
+| code | what it means | what to do |
+|---|---|---|
+| TR-401 | The run ended, but a file was held by another program, so part of your profile is not back yet. | Close what holds the file (Mod Organizer, a tool left open, an Explorer preview), then press "Put my profile back". Until then that mod stays switched off, and its old output is safe in the run's backup. |
+| TR-402 | Every tool finished and your outputs are on; only the last save in the game was not made. | Load the clean save yourself, walk back to where you were, and save - or run only the Save to play step (right-click it). |
+| TR-403 | Mod Organizer did not answer in time (a box of its own left open, a very large load order, a slow disk). | Open Mod Organizer once by hand and answer whatever it asks, close it, then run again from this step. |
+| TR-404 | You were using Mod Organizer, and the run never closes it under you. | Finish what you were doing, close Mod Organizer, and press "Run again from" this step. |
+| TR-405 | A program from an earlier start is still open (a tool, the game, a crash reporter), and Mod Organizer cannot start cleanly beside it. | Close that program (the message names it), then run again from this step. |
+| TR-406 | The tool or the game did not come up. | Start it once yourself through Mod Organizer to see what it says (a missing requirement, a wrong path, an update box), fix that, then run again from this step. Settings > Test my tools checks every tool at once. |
+| TR-407 | A Steam copy of the game needs Steam running first. | Start Steam, wait until it is signed in, then run again from this step. |
+| TR-408 | The tool ran longer than its limit, sat without working, or closed without finishing. | Open the run's detailed log for the tool's last lines. A tool that only needs more time: raise its limit (Settings > A step > Deadline min). One that asked a question nobody answered: answer it once in the tool's own window (Learn its settings), then run again from this step. |
+| TR-409 | A guided step needs you, and the run was started where nobody can press Done (the command line, a queue left alone). | Run that step from the window, or install DevBench so the in-game steps run by themselves. |
+| TR-410 | A setting the step needs is empty. | Open Settings > A step, fill it in, and save. |
+| TR-411 | The tool finished but made almost nothing, so its old output was put back. | Open the tool once by hand and look at its own log: it usually found nothing to work on (no worldspace ticked, a missing master, a wrong output path). |
+| TR-412 | A tool that runs hidden showed a window on your screen, so it was ended. | Run again from this step. If it happens every time, switch "Hidden" off for that step in Settings > A step, so the tool runs in the open. |
+| TR-413 | The settings kept from the tool's own window are missing or damaged. | Learn them again: Settings > A step > Learn its settings, change something in the tool's window, save, and close it. |
+| TR-414 | LOOT could not sort this load order, so your order was left as it was. | Press Sort in Mod Organizer itself to read LOOT's own message (a rule that goes in a circle, no masterlist yet while offline), put that right, then run again from this step - or untick the LOOT sort step. |
+
+**Putting back and undoing**
+
+| code | what it means | what to do |
+|---|---|---|
+| TR-501 | A run or a put-back is still at work. | Wait until it has ended, then press the button again. |
+| TR-502 | The undo could not finish (a file held by another program, Mod Organizer moved). | Close what holds the file and undo the run again from History. What already moved is on record, and nothing is lost: its files are in the run's backup. |
+| TR-503 | Only the last run that changed a profile can be undone, and only once. | To go further back, bring an older output back by hand from that run's backup folder (History > Open its folder names it). |
+| TR-504 | The files an undo needs were removed (old backups are tidied after each run, or the folder was cleared by hand). | This run can no longer be undone. Raise "Backups kept" in Settings to keep more of them in future. |
 
 ## Translating the window
 
@@ -315,7 +423,7 @@ A language is one file, `Languages\\<its name>.json` in the data folder: each En
 
 ## Add-ons: for modders
 
-You can add your patcher with one file in your own mod, with no code of yours loaded into the program. Put a `.json` file in a folder called `Skyrim Utility Patcher` in your mod's own folder:
+You can add your patcher with one file in your own mod, with no code of yours loaded into the program. Put a `.json` file in a folder called `Tool Runner` in your mod's own folder:
 
 ```json
 {
@@ -339,11 +447,11 @@ You can add your patcher with one file in your own mod, with no code of yours lo
 - `minutes` (optional, 60 if left out): how long it may take.
 - `before` / `after` (optional): the step it goes before or after, by its key (see The steps). If you name neither, it goes before TexGen, so the LOD tools see what it made.
 
-The player sees what your file will start and allows it once in Settings > ADD-ONS, and is asked again if your file changes. **Check my add-on file** there, or `"Skyrim Utility Patcher.exe" addon-check <file>`, says in plain words what is wrong with it.
+The player sees what your file will start and allows it once in Settings > ADD-ONS, and is asked again if your file changes. **Check my add-on file** there, or `"Tool Runner.exe" addon-check <file>`, says in plain words what is wrong with it.
 
 ## Credits and license
 
-The tools it runs belong to their authors; Skyrim Utility Patcher only starts the copy you downloaded and presses its buttons, and none of their files are in the download:
+The tools it runs belong to their authors; Tool Runner only starts the copy you downloaded and presses its buttons, and none of their files are in the download:
 
 - DynDOLOD, TexGen and xLODGen - sheson
 - PGPatcher - hakasapl and its contributors
@@ -356,6 +464,7 @@ The tools it runs belong to their authors; Skyrim Utility Patcher only starts th
 - Wrye Bash - the Wrye Bash team
 - DevBench - alandtse
 - Mod Organizer 2 - the Mod Organizer 2 team
+- LOOT - the LOOT team (its sort runs through the lootcli that ships inside Mod Organizer)
 
 Landscape Fixer's source (Cl3mus, GPL-3.0) was read to follow it the way it works; nothing of its code is in the program. The window's accent brushes are generated from WPF's own theme files (MIT license, the .NET Foundation).
 
@@ -366,4 +475,4 @@ Ideas from other tools, each written fresh - no code of theirs is in it:
 - Synthesis (the Mutagen team, GPL-3.0) - its programs end with it, as Stop now ends every program a run started.
 - DynDOLOD (sheson, its public help pages) - no generated output active while generating, and the clean-save rules.
 
-Built on Microsoft .NET and System.Management (MIT). Skyrim Utility Patcher is GPL-3.0-or-later.
+Built on Microsoft .NET and System.Management (MIT). Tool Runner is GPL-3.0-or-later.
