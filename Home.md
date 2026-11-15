@@ -326,7 +326,7 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 
 ## If a start is refused or a run stops
 
-The window, the logs and the command line say what was found and what to do, with a code to quote in a bug report. These are all 64 of them (`"Tool Runner.exe" catalog` prints the same list). A tool's own documented errors (out of memory, a missing master, a broken grass cache file ...) are explained the same way, with the tool's help page.
+The window, the logs and the command line say what was found and what to do, with a code to quote in a bug report. These are all 67 of them (`"Tool Runner.exe" catalog` prints the same list). A tool's own documented errors (out of memory, a missing master, a broken grass cache file ...) are explained the same way, with the tool's help page.
 
 **A start that was refused (nothing was touched)**
 
@@ -366,6 +366,7 @@ The window, the logs and the command line say what was found and what to do, wit
 | TR-210 | Mod Organizer is marked "Run this program as an administrator" and this program is not. | Right-click ModOrganizer.exe > Properties > Compatibility and untick it, or start this program as administrator too. |
 | TR-211 | A second Mod Organizer install is open, and a tool could be started in the wrong one. | Close the other Mod Organizer, then start again. |
 | TR-212 | More plugins are switched on than the game can load. | Untick plugins you do not need, or make small ones light (ESL-flag them with xEdit where they allow it), until you are under the limit. |
+| TR-213 | The Mod Organizer this setup points at is set up for another game (Skyrim VR, Enderal, the 2011 Skyrim, Fallout). | Tool Runner works with Skyrim Special Edition and its Anniversary Edition (Steam and GOG). Point the setup at the Mod Organizer instance of that game: Settings > Mod Organizer. |
 
 **The check before a run: a step's own settings and its tool**
 
@@ -407,6 +408,8 @@ The window, the logs and the command line say what was found and what to do, wit
 | TR-412 | A tool that runs hidden showed a window on your screen, so it was ended. | Run again from this step. If it happens every time, switch "Hidden" off for that step in Settings > A step, so the tool runs in the open. |
 | TR-413 | The settings kept from the tool's own window are missing or damaged. | Learn them again: Settings > A step > Learn its settings, change something in the tool's window, save, and close it. |
 | TR-414 | LOOT could not sort this load order, so your order was left as it was. | Press Sort in Mod Organizer itself to read LOOT's own message (a rule that goes in a circle, no masterlist yet while offline), put that right, then run again from this step - or untick the LOOT sort step. |
+| TR-415 | A mod, or the game, asked a question the run cannot answer for you, so the game was closed and the step stopped. | Start the game yourself once and answer it (many such questions come only once), or switch off that mod's own setting that asks; then run again from this step. While you are at the PC you can also answer it during the run: the window names the box and waits a minute before the step stops. |
+| TR-416 | Faster Archives closes the game at its start when it finds archives it can repack, and asks in a window of its own. That is no crash. | Choose in its window (Repack now, or Don't offer these again) and run again from this step - or set Settings > Faster Archives' offer during a run to pass it over, and it asks the next time you start the game yourself. |
 
 **Putting back and undoing**
 
