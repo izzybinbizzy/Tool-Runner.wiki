@@ -58,7 +58,8 @@ The **GETTING STARTED** card in the window walks through the same steps until a 
 - **Left:** the steps, each with its tick, the last time it ran and how it went.
   - Right-click a step to run it alone, run from it, or run up to it.
   - Space switches the selected step on or off.
-  - Alt+Up / Alt+Down moves it.
+  - Alt+Up / Alt+Down moves it, or drag it to any place in the list (a line shows where it lands); an order that breaks the tools' own instructions is asked about first.
+  - **Use old output** (under the list, or right-click): the step is not run and the output its tool made before stays in your game. A box says first exactly what that means for that tool: when it was made, what changed in your mods since, which tools of the run are built again before it, and what you would see in the game. It is refused when there is no old output, or when a plugin of it needs a master that is gone. The old output is switched off with the others and back on at that step's place, so the tools after it build on it.
 - **Right:** the running step, its time left, the tool's own progress and plain messages.
 - **Start and Stop:** always in the same place.
   - **Stop now** ends every program the run started at once and puts everything back (under a minute).
@@ -66,9 +67,11 @@ The **GETTING STARTED** card in the window walks through the same steps until a 
 - **When a run ends** it is summed up under its title: which steps finished, why one did not and what to do about it, what it built and how big, what took longest, and what to do next. The plain log ends with the same lines.
 - **Safe to close:** the light at the bottom says so. Closing during a run stops the run cleanly first; a put-back, an undo or a tool opened from Settings is never cut off - the window waits and then closes by itself.
 - **History** (Ctrl+H): every past run with its steps, times, notes and log; **Open its folder**.
+- **History, Settings and Themes** open in windows of their own that can be sized and moved, the main window usable beside them. The log can be hidden (the cards above take its room) or popped out (Ctrl+L) with Follow, Detailed, Wrap lines and Copy all.
+- **Tools** (at the top): every tool of the setup with a window of its own, each to set up once in its own window (**Set it up**, **Set up each in turn**); START shows this box by itself before a setup's first run.
 - **Run again from <step>:** shown when the last run failed or was stopped - starts it again at the step that did not finish; the steps before it are not run again.
 - **Queue:** run several setups one after another. Tick them, put them in order, and choose whether a failed run ends the queue or the next setup starts anyway (a stopped run always ends it).
-- **What MO2 changed** (Ctrl+M): every mod added to or removed from Mod Organizer, and in each profile every mod added, removed, ticked, unticked or moved (and into which section), with when and whether a run did it. **Look now** notes the current state.
+- **MO2 Changelog** (Ctrl+M, the History window's second view): every mod added to or removed from Mod Organizer, and in each profile every mod added, removed, ticked, unticked or moved (and into which section), with when and whether a run did it. **Look now** notes the current state.
 - **Alerts** when a run ends: a Windows notification and a sound (on), a taskbar flash (off). The window never pulls itself or any tool to the front.
 - **Closing the window during a run asks first:** stop the run and close (the window closes once your profile is back), or keep the window open. Nothing keeps running after the window is gone.
 - **Each step's last run:** pick a step to see when it last ran, how it ended and whether its output still matches your load order. The log shows the run step by step in plain words; tick **Detailed** for every line.
@@ -98,7 +101,9 @@ The default order (from dyndolod.info and the Landscape Fixer and PGPatcher page
 | 13 | `pandora` | Pandora Behaviour Engine+ | |
 | 14 | `playsave` | Save to play | Off in a new setup. |
 
-A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if it is done, the step goes on; if its window asks a question the runner knows, it is answered; an unknown question stops the step and shows its text. A box or game menu it does not know is never pressed: the step names what was on screen.
+A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if it is done, the step goes on; if its window asks a question the runner knows, it is answered; an unknown question stops the step and shows its text. A box of a tool or of Mod Organizer that it does not know is never pressed: the step names what was on screen.
+
+**Pop-ups in the game:** for as long as a run's game is open, every message box the game shows is found within seconds and closed, whatever the step is doing: a known one with its right answer, an unknown one with the button that takes nothing on (its cancel, else a declining word, else its last) and named in the run's notes. A setting leaves unknown ones to you instead.
 
 **Order rules.** Moving a step so that one of these breaks opens a warning with the reason:
 - clean save before xLODGen;
@@ -136,7 +141,7 @@ Only DynDOLOD's *generated* output is switched off; DynDOLOD DLL NG, its Resourc
 
 **Without DevBench**, both are guided: the window says each in-game step ("note exactly where you are", "go back to the place you noted") and waits for **Done**.
 
-**Shaders:** the game never loads a save while its shaders compile, and a compile at the save-to-play start is reported (the shader cache was out of date).
+**Shaders:** a run builds its shader cache once, in its first step, and every later game start of that run reads it; the wait before a load asks the shader mod itself whether it is done. The game never loads a save while its shaders compile, and shaders compiled at a later start are reported in the log and the run's notes. Only the part of the shader mod's settings that decides which shaders exist ("Disable at Boot") counts as a change - the game rewrites the rest by itself.
 
 ## Each tool's own settings
 
@@ -154,6 +159,10 @@ The runner never draws a tool's options in its own window. Instead:
 |---|---|---|
 | Shader caches | rebuild when changed / every run / never | when changed |
 | Idle time | minutes a tool may sit with no work before it is checked | 2 |
+| Game pop-ups | a pop-up of the game that the run does not know is closed at once and named in the log and the run's notes - or left to you, and the step stops when you do not answer | closed |
+| Box wait | seconds a box of the game left to you may stay open before its step stops | 60 |
+| Directory cache | Cached Recursive Directory Walk with its question off: a new cache at the run's own game starts after the run changed the game's files, at every start, or never (you are only told its cache is old); its own setting is put back after each step | after a change |
+| Check for updates | the Check button (F5) also asks each tool's page and the program's own for a newer version | on |
 | Free disk space | GB a run needs before it starts | 20 |
 | Stop a run that will not fit | the room a run takes is worked out per disk from each output's size when it was last built (one more copy of every output it remakes, where its tool writes it and where its old one is kept); a run that will not fit is not started. Off: it is only told | on |
 | Alerts | notification, sound, taskbar flash | on, on, off |
@@ -164,7 +173,7 @@ The runner never draws a tool's options in its own window. Instead:
 | After the run | the PC stays on, sleeps or shuts down (a minute's notice with Cancel; only after a run that finished unless set) | stays on |
 | Reminders | while a step waits for you in the game, a reminder every so many minutes | off |
 | Character | the character whose saves the in-game steps load (the characters with saves are listed under it); a save of another character is never loaded - a named one is refused with both names, an earlier clean save of another character is passed over | your newest save |
-| What MO2 changed | profiles and mod-name beginnings to leave out of that view | none |
+| MO2 Changelog | profiles and mod-name beginnings to leave out of that view | none |
 | Share this setup | writes a copy another player can import: steps and options, with every path of your PC, its Mod Organizer and backup folder and its before / after commands taken out (names masked, in the file name too); a PGPatcher settings set it names is listed for the other player to make | - |
 | New versions of this program | at most once a day, when the window opens, its download page is asked for the newest version; a newer one shows a bar with its download page and **Not now** | on |
 | Themes (Ctrl+T) | eleven looks, light and dark, each a card in its own colors, with High contrast and a color-blind safe look; one click uses a look at once in every window. **New theme from the one in use** writes a copy into the Themes folder to change (every value says where it shows) - the title bar, border and error box take its colors too (Windows 11). The text size is there as well | white and blue |
@@ -238,7 +247,7 @@ The window is not needed for any of these:
 "Tool Runner.exe" addon-check <file>                 what is wrong with an add-on file, in plain words
 "Tool Runner.exe" stop                              stop the running run now (safely)
 "Tool Runner.exe" stop-after                        stop it after the running step
-"Tool Runner.exe" changes --setup <file> [--look]   what MO2 changed (--look: look now first)
+"Tool Runner.exe" changes --setup <file> [--look]   the MO2 Changelog (--look: look now first)
 "Tool Runner.exe" import --file <setup file> [--name <name>]   a setup file copied into the Setups folder
 "Tool Runner.exe" bugreport [--setup <file>]        one zip for a bug report (that setup's last run), names masked
 "Tool Runner.exe" share --setup <file> [--out <folder>]   a copy of the setup to share (paths and commands taken out)
@@ -266,11 +275,12 @@ Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 - `Backups\` - each run's old outputs (the last 5 runs)
 - `Scratch\` - tools' working output before it is filed
 - `Themes\` - `Theme template.json` and your themes
-- `MO2 Changes\` - the What MO2 changed history (the last 10,000 changes)
-- `Bug reports\` - the zips **Make a bug report** writes (the newest 10 stay)
+- `MO2 Changes\` - the MO2 Changelog's history (the last 10,000 changes)
+- `Bug reports\` - the zips **Bug report** writes (the newest 10 stay)
 - `crash.txt` - what went wrong inside the program itself, kept to half a megabyte (older notes move to `crash (older).txt`)
 - `Shared setups\` - the copies **Share this setup** writes
 - `new version.json` - when it last asked for the newest version, and a version you set aside
+- `window.json` - the size of the window and of its pop-out windows, and whether the log is hidden
 
 Each setup keeps its newest 100 run records, and `output sizes.json` beside the setups remembers how big each output was when it was last built (the forecast of the room a run takes reads it). FasterNGIO's grass route needs a folder path with no space, so it works in `ProgramData\ToolRunner`.
 
@@ -322,11 +332,11 @@ Each of these was met on a real setup; the runner deals with it by itself and sa
 - **The game closed during an in-game step.** The failure names the crash log your crash logger wrote (Crash Logger, Trainwreck, .NET Script Framework).
 - **Landscape Fixer did not start its run.** The failure quotes Landscape Fixer's own status line (no game folder, no profile ...); fix that in its window once, then run again.
 
-**Bug reports:** History > pick the run > **Make a bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - your Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Tool-Runner/issues) or a post in the Nexus Bugs tab.
+**Bug reports:** History > pick the run > **Bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - your Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Tool-Runner/issues) or a post in the Nexus Bugs tab.
 
 ## If a start is refused or a run stops
 
-The window, the logs and the command line say what was found and what to do, with a code to quote in a bug report. These are all 67 of them (`"Tool Runner.exe" catalog` prints the same list). A tool's own documented errors (out of memory, a missing master, a broken grass cache file ...) are explained the same way, with the tool's help page.
+The window, the logs and the command line say what was found and what to do, with a code to quote in a bug report. These are all 70 of them (`"Tool Runner.exe" catalog` prints the same list). A tool's own documented errors (out of memory, a missing master, a broken grass cache file ...) are explained the same way, with the tool's help page.
 
 **A start that was refused (nothing was touched)**
 
@@ -338,16 +348,16 @@ The window, the logs and the command line say what was found and what to do, wit
 | TR-104 | Another program holds the last run's record for a moment (an antivirus, a backup tool). | Try again in a moment. If it keeps happening, leave the program's data folder out of what that other program scans. |
 | TR-105 | An earlier run was cut off (a crash, a power cut, the PC switched off) and outputs may still be off. | Press "Put my profile back" at the top of the window (command line: restore). Nothing new starts until that is done. |
 | TR-106 | The save steps are left out while the setup is set to a new game. | Untick "New game" beside START to run the clean save or the save to play. |
-| TR-107 | The step asked for is switched off in this setup or is not in it. | Tick the step in the list, or name one of the steps the message lists. |
+| TR-107 | The step asked for is switched off in this setup, is not in it, or is set to use its old output. | Tick the step in the list (and switch "Use old output" off for it there), or name one of the steps the message lists. |
 | TR-108 | The run was asked to go from a step to one that comes before it. | Name the earlier step first, or move the steps in the list. |
 | TR-109 | Something the check must read could not be read (a drive that is not there, a folder with no access). | Read the reason in the message, make that drive or folder reachable, and press Check (F5) to see that it now passes. |
 | TR-110 | The setup points at a Mod Organizer that is not there (moved, renamed, or on a drive that is not plugged in). | Open Settings and set Mod Organizer's program and its instance folder again, or make a new setup (New setup). |
 | TR-111 | The setup is missing a folder or names one that is not a whole path on this PC. | Open Settings, fill it in with a whole path (like D:\Modding\Backups), and save. |
-| TR-112 | The setup has nothing to run. | Tick at least one step in the list (for a new game the two save steps are left out, so tick a tool as well). |
+| TR-112 | The setup has nothing to run. | Tick at least one step in the list (for a new game the two save steps are left out, so tick a tool as well). When every ticked step uses its old output, select one of them and press "Build it again" under the steps: a step set to use its old output does not run. |
 | TR-113 | The setup's step list holds a step twice, or one this version does not know. | Make a new setup for the profile (New setup), or take the named step out of the setup file. SnowFixer and AutoBlend were replaced by Landscape Fixer. |
 | TR-114 | A setting that must be a mod's name holds a path or a character Windows does not allow in a folder name. | Open Settings and give the step a plain mod name there (one folder name, no \ / : or ".."). A setup file from someone else should be brought in with the import command, which checks this. |
 | TR-115 | The run's own folder could not be written (the disk is full, or the data folder lost its access). | Free some room on the disk the program's data folder is on, or move the program to a folder you may write in, then start again. |
-| TR-116 | A command this setup runs before or after a run failed. | Open Settings > commands before and after a run, run that command yourself in a command window to see what it says, and fix or remove it. |
+| TR-116 | A command this setup runs before or after a run failed. | Open Settings > Run (the commands before and after a run), run that command yourself in a command window to see what it says, and fix or remove it. |
 | TR-117 | The run stopped before it switched anything: your mods are as they were. | Read the reason after it. Nothing needs putting back - fix that and start again. |
 
 **The check before a run: the PC, Mod Organizer, the game**
@@ -360,35 +370,38 @@ The window, the logs and the command line say what was found and what to do, wit
 | TR-204 | Mod Organizer is in the middle of a download, and closing it would cut the download off. | Let the download finish (or pause it in Mod Organizer's Downloads tab), then start again. |
 | TR-205 | A disk the run writes to has less room than the run needs for its new outputs and for the old ones it keeps. | Free room on that disk, or remove old run backups (Settings > Backups > Keep only the newest now), or point the backups or a tool's output folder at a roomier disk. The floor is the setup's "Free space a run needs" in Settings; with "Stop a run that will not fit on its disks" switched off the forecast is only told. |
 | TR-206 | The setup names a step this version of the program does not have. | Update the program, or untick that step. |
-| TR-207 | A file the step's check needs is locked or missing, or one of its settings holds the wrong kind of value. | Read the file or setting named after it; close the program that holds the file, or correct the setting in Settings > A step. |
+| TR-207 | A file the step's check needs is locked or missing, or one of its settings holds the wrong kind of value. | Read the file or setting named after it; close the program that holds the file, or correct the setting in Settings > Steps. |
 | TR-208 | Steam is changing the game's files right now. | Wait until Steam has finished, then start again. A new game version needs a matching SKSE and plugins before the in-game steps can work. |
 | TR-209 | A Mod Organizer is open that Windows will not let this program look at or close (started as administrator, or by another Windows user). | Close that Mod Organizer yourself, or start both programs the same way (both normally, or both as administrator), then start again. |
 | TR-210 | Mod Organizer is marked "Run this program as an administrator" and this program is not. | Right-click ModOrganizer.exe > Properties > Compatibility and untick it, or start this program as administrator too. |
 | TR-211 | A second Mod Organizer install is open, and a tool could be started in the wrong one. | Close the other Mod Organizer, then start again. |
 | TR-212 | More plugins are switched on than the game can load. | Untick plugins you do not need, or make small ones light (ESL-flag them with xEdit where they allow it), until you are under the limit. |
-| TR-213 | The Mod Organizer this setup points at is set up for another game (Skyrim VR, Enderal, the 2011 Skyrim, Fallout). | Tool Runner works with Skyrim Special Edition and its Anniversary Edition (Steam and GOG). Point the setup at the Mod Organizer instance of that game: Settings > Mod Organizer. |
+| TR-213 | The Mod Organizer this setup points at is set up for another game (Skyrim VR, Enderal, the 2011 Skyrim, Fallout). | Tool Runner works with Skyrim Special Edition and its Anniversary Edition (Steam and GOG). Point the setup at the Mod Organizer instance of that game: Settings > Setup. |
 
 **The check before a run: a step's own settings and its tool**
 
 | code | what it means | what to do |
 |---|---|---|
-| TR-301 | A step has no place to put what it makes. | Open Settings > A step, pick the step, and fill in its output mod (and its output folder where it has one). A new setup fills these in by itself. |
-| TR-302 | A tool's output folder is one of Mod Organizer's own folders, the game's folder, or the tool's own folder. | Give the step an empty folder of its own outside those (Settings > A step > output folder). |
+| TR-301 | A step has no place to put what it makes. | Open Settings > Steps, pick the step, and fill in its output mod (and its output folder where it has one). A new setup fills these in by itself. |
+| TR-302 | A tool's output folder is one of Mod Organizer's own folders, the game's folder, or the tool's own folder. | Give the step an empty folder of its own outside those (Settings > Steps > The tool's own output folder). |
 | TR-303 | The tool is not in Mod Organizer's Executables list under the name the setup uses, or its entry points at a file that is gone. | Add or correct the tool in Mod Organizer (the gears button > Executables), or let the program add it: New setup > Find my tools. Then press Check (F5). |
-| TR-304 | A tool this step starts directly is not where the setup says. | Open Settings > A step and set the path of the tool's program; download the tool from its own page if you do not have it (Settings > TOOL UPDATES opens each page). |
+| TR-304 | A tool this step starts directly is not where the setup says. | Open Settings > Steps and set the path of the tool's program; download the tool from its own page if you do not have it (Settings > Tools > TOOL UPDATES opens each page). |
 | TR-305 | The clean save needs one of your saves, and this profile has none. | Tick "New game" beside START if you will start a new character, or make a save in the game first. |
-| TR-306 | Making the grass cache with the game itself needs a file in the game folder, and this setup does not allow writing there. | Use FasterNGIO for the grass step (Settings > A step > Grass cache), or allow the game-folder file in that step's settings. |
-| TR-307 | The shader cache step names shader mods this profile does not have. | Untick the Shader caches step for this profile, or correct its shader mods in Settings > A step. |
-| TR-308 | A step's setting holds a word it does not know. | Open Settings > A step and pick one of the words the message lists. |
+| TR-306 | Making the grass cache with the game itself needs a file in the game folder, and this setup does not allow writing there. | Use FasterNGIO for the grass step (Settings > Steps > Grass cache), or allow the game-folder file in that step's settings. |
+| TR-307 | The shader cache step names shader mods this profile does not have. | Untick the Shader caches step for this profile, or correct its shader mods in Settings > Steps. |
+| TR-308 | A step's setting holds a word it does not know. | Open Settings > Steps and pick one of the words the message lists. |
 | TR-309 | DynDOLOD starts in its wizard, and the step needs its Expert window. | Open DynDOLOD_SSE.ini in DynDOLOD's own folder (Edit Scripts\DynDOLOD), set Expert=1, save, and press Check (F5). |
-| TR-310 | PGPatcher's saved settings do not match this profile. | Learn PGPatcher's settings again from its own window (Settings > A step > PGPatcher > Learn its settings), or tick / untick PGLite in Mod Organizer to match. |
-| TR-311 | An add-on step's file is missing, changed, or its mod is switched off. | Tick the add-on's mod in Mod Organizer and look at the add-on again in Settings > ADD-ONS; allow it only if you trust what it starts. |
-| TR-312 | A mod this step names is not in this profile's mod list. | Install the mod or correct its name: in Mod Organizer, or in Settings > A step where the step names it. |
+| TR-310 | PGPatcher's saved settings do not match this profile. | Learn PGPatcher's settings again from its own window (Settings > Steps > PGPatcher > Learn its settings), or tick / untick PGLite in Mod Organizer to match. |
+| TR-311 | An add-on step's file is missing, changed, or its mod is switched off. | Tick the add-on's mod in Mod Organizer and look at the add-on again in Settings > Tools > ADD-ONS; allow it only if you trust what it starts. |
+| TR-312 | A mod this step names is not in this profile's mod list. | Install the mod or correct its name: in Mod Organizer, or in Settings > Steps where the step names it. |
 | TR-313 | A new DynDOLOD was unpacked over the old one, which its author says not to do: TexGen then refuses to start. | Unpack the new version into a new, empty folder (dyndolod.info/Updating), copy your preset and settings files over, point Mod Organizer's Executables entries at it, and press Check (F5). |
 | TR-314 | TreeLODGen makes models only DynDOLOD's Ultra tree LOD uses, and the preset has it off. | Tick Ultra in DynDOLOD's own window and save the preset again, or untick the TreeLODGen step. |
-| TR-315 | The step is set to change DynDOLOD's saved preset, and that file is not where the setting says. | Save a preset from DynDOLOD's own window and name it in Settings > A step > DynDOLOD, or switch the step's terrain underside option off. |
-| TR-316 | AnvilLOD reads DynDOLOD's rule files and does not know where DynDOLOD is. | Set DynDOLOD's folder in Settings > A step > AnvilLOD. |
+| TR-315 | The step is set to change DynDOLOD's saved preset, and that file is not where the setting says. | Save a preset from DynDOLOD's own window and name it in Settings > Steps > DynDOLOD, or switch the step's terrain underside option off. |
+| TR-316 | AnvilLOD reads DynDOLOD's rule files and does not know where DynDOLOD is. | Set DynDOLOD's folder in Settings > Steps > AnvilLOD. |
 | TR-317 | The LOOT sort step runs the LOOT that ships inside Mod Organizer, and it is missing from Mod Organizer's folder. | Reinstall Mod Organizer over itself (it brings its loot folder back), or untick the LOOT sort step. |
+| TR-320 | A step is set to use the output its tool made before, and that output mod is missing or empty. | Select the step in the list and press "Use old output" again to switch it off, so the tool builds its output in this run. From the next run on that output can be used. |
+| TR-321 | A plugin of the old output needs a plugin that is no longer in your load order, or one this run has switched off while its tools work: the game, or the tool that reads it, stops on a master that is missing. | Switch "Use old output" off for that step, so its output is built again for the load order you have now - or put the missing plugin's mod back in Mod Organizer. When the message says "in this run", leaving the tools after that step out of the run works too. |
+| TR-322 | An old output was to be switched on at its step's place, and its line was gone from the profile's mod list by then (taken out while the run went on). | Press F5 in Mod Organizer so it lists that mod again (or put the mod back in its mods folder), then start the run again the way you started it - the step stays set to use its old output. |
 
 **A run that stopped part way**
 
@@ -399,17 +412,17 @@ The window, the logs and the command line say what was found and what to do, wit
 | TR-403 | Mod Organizer did not answer in time (a box of its own left open, a very large load order, a slow disk). | Open Mod Organizer once by hand and answer whatever it asks, close it, then run again from this step. |
 | TR-404 | You were using Mod Organizer, and the run never closes it under you. | Finish what you were doing, close Mod Organizer, and press "Run again from" this step. |
 | TR-405 | A program from an earlier start is still open (a tool, the game, a crash reporter), and Mod Organizer cannot start cleanly beside it. | Close that program (the message names it), then run again from this step. |
-| TR-406 | The tool or the game did not come up. | Start it once yourself through Mod Organizer to see what it says (a missing requirement, a wrong path, an update box), fix that, then run again from this step. Settings > Test my tools checks every tool at once. |
+| TR-406 | The tool or the game did not come up. | Start it once yourself through Mod Organizer to see what it says (a missing requirement, a wrong path, an update box), fix that, then run again from this step. Settings > Tools > Test my tools checks every tool at once. |
 | TR-407 | A Steam copy of the game needs Steam running first. | Start Steam, wait until it is signed in, then run again from this step. |
-| TR-408 | The tool ran longer than its limit, sat without working, or closed without finishing. | Open the run's detailed log for the tool's last lines. A tool that only needs more time: raise its limit (Settings > A step > Deadline min). One that asked a question nobody answered: answer it once in the tool's own window (Learn its settings), then run again from this step. |
+| TR-408 | The tool ran longer than its limit, sat without working, or closed without finishing. | Open the run's detailed log for the tool's last lines. A tool that only needs more time: raise its limit (Settings > Steps > Give up after). One that asked a question nobody answered: answer it once in the tool's own window (Learn its settings), then run again from this step. |
 | TR-409 | A guided step needs you, and the run was started where nobody can press Done (the command line, a queue left alone). | Run that step from the window, or install DevBench so the in-game steps run by themselves. |
-| TR-410 | A setting the step needs is empty. | Open Settings > A step, fill it in, and save. |
+| TR-410 | A setting the step needs is empty. | Open Settings > Steps, fill it in, and save. |
 | TR-411 | The tool finished but made almost nothing, so its old output was put back. | Open the tool once by hand and look at its own log: it usually found nothing to work on (no worldspace ticked, a missing master, a wrong output path). |
-| TR-412 | A tool that runs hidden showed a window on your screen, so it was ended. | Run again from this step. If it happens every time, switch "Hidden" off for that step in Settings > A step, so the tool runs in the open. |
-| TR-413 | The settings kept from the tool's own window are missing or damaged. | Learn them again: Settings > A step > Learn its settings, change something in the tool's window, save, and close it. |
+| TR-412 | A tool that runs hidden showed a window on your screen, so it was ended. | Run again from this step. If it happens every time, switch "Hidden" off for that step in Settings > Steps, so the tool runs in the open. |
+| TR-413 | The settings kept from the tool's own window are missing or damaged. | Set the tool up again: Tools (at the top of the window) > Set up again - or Settings > Steps > Learn its settings -, change something in the tool's window, save, and close it. |
 | TR-414 | LOOT could not sort this load order, so your order was left as it was. | Press Sort in Mod Organizer itself to read LOOT's own message (a rule that goes in a circle, no masterlist yet while offline), put that right, then run again from this step - or untick the LOOT sort step. |
 | TR-415 | A mod, or the game, asked a question the run cannot answer for you, so the game was closed and the step stopped. | Start the game yourself once and answer it (many such questions come only once), or switch off that mod's own setting that asks; then run again from this step. While you are at the PC you can also answer it during the run: the window names the box and waits a minute before the step stops. |
-| TR-416 | Faster Archives closes the game at its start when it finds archives it can repack, and asks in a window of its own. That is no crash. | Choose in its window (Repack now, or Don't offer these again) and run again from this step - or set Settings > Faster Archives' offer during a run to pass it over, and it asks the next time you start the game yourself. |
+| TR-416 | Faster Archives closes the game at its start when it finds archives it can repack, and asks in a window of its own. That is no crash. | Choose in its window (Repack now, or Don't offer these again) and run again from this step - or set Settings > Game steps > Faster Archives' repack offer to skip it during the run, and it asks the next time you start the game yourself. |
 
 **Putting back and undoing**
 
