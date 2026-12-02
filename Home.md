@@ -1,6 +1,6 @@
 # Tool Runner - the guide
 
-Tool Runner runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (shader caches, DynDOLOD's clean save, Synthesis, PGPatcher, the LOD tools, Pandora and more) in the right order, unattended, and puts your profile back exactly as it was. This page is the full guide; the [README](https://github.com/izzybinbizzy/Tool-Runner#readme) is the short version.
+Tool Runner runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (shader caches, DynDOLOD's clean save, Synthesis, PGPatcher, the LOD tools, Pandora and more) in the right order, unattended, and puts the profile back as it was. This page is the full guide; the [README](https://github.com/izzybinbizzy/Tool-Runner#readme) is the short version.
 
 **Contents:**
 - [What a run does](#what-a-run-does)
@@ -22,17 +22,17 @@ Tool Runner runs the generators of a Mod Organizer 2 setup for Skyrim SE / AE (s
 
 ## What a run does
 
-1. **Checks.** Every tool and setting is checked before anything changes: the tools are there, DynDOLOD is not unpacked over an older version and is in Expert mode, there is enough disk space, no game or download is running. A blocking problem stops the run with nothing changed.
-2. **Preview.** It shows what will happen: the tools in order, every mod it switches off and why ("made by X", "replaced by X", "<plugin> needs <master> from <mod>"), the mods it replaces for good, when the game starts, about how long it takes, and the room it takes on each disk. Nothing changes until you press Start. **Dry run** (Ctrl+D) shows the same together with the check, with nothing started; a start that would be refused says why and what to do.
-3. **Every output off.** The outputs of every step that will run are switched off before the first tool (plus every mod whose plugin needs one of them), so no tool ever reads an old output (the one from its last run or a later tool's).
+1. **Checks.** Every tool and setting is checked before anything changes: the tools are there, DynDOLOD is not unpacked over an older version and is in Expert mode, the disk has room, no game or download is running. A blocking problem stops the run with nothing changed.
+2. **Preview.** The plan: the tools in order, every mod switched off and why ("made by X", "replaced by X", "<plugin> needs <master> from <mod>"), the mods replaced for good, when the game starts, about how long, and the room needed on each disk. Nothing changes until Start. **Dry run** (Ctrl+D) shows the same with the check, with nothing started; a start that would be refused says why and what to do.
+3. **Every output off.** The outputs of every step that will run are switched off before the first tool (plus every mod whose plugin needs one of those outputs), so no tool reads an old output.
 4. **Each step in order.** For each step:
    - the old output is set aside in the run's backup;
    - the tool runs and is watched until it is done (or stuck);
-   - its new output is filed into the step's output mod and switched on;
+   - the new output is filed into the step's output mod and switched on;
    - the load order is put back byte for byte.
-5. **The end.** The load order is as before, plus this run's outputs (on), minus the mods they replace (off).
+5. **The end.** The load order is as before, plus this run's outputs (on), minus the mods those outputs replace (off).
 
-A run keeps a record (`journal.json` in its run folder). If the PC crashes or loses power mid-run, the next start offers **Put my profile back**, and everything is restored from that record - keeping what you ticked, unticked or installed in Mod Organizer during the run or since.
+A run keeps a record (`journal.json` in its run folder). After a crash or a power cut mid-run, the next start offers **Put my profile back**, which restores everything from that record and keeps any mod ticked, unticked or installed in Mod Organizer since.
 
 ## Install and first run
 
@@ -42,12 +42,12 @@ A run keeps a record (`journal.json` in its run folder). If the PC crashes or lo
 - Mod Organizer 2.5
 - [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0)
 - SKSE, for the steps that start the game
-- each tool you want it to run, in Mod Organizer's Executables list
+- each tool to run, in Mod Organizer's Executables list
 - optional: [DevBench](https://www.nexusmods.com/skyrimspecialedition/mods/181326)
 
 1. Unpack the zip anywhere outside the game folder and outside Mod Organizer, for example next to DynDOLOD and xLODGen.
-2. Start `Tool Runner.exe` by itself. Do not add it to Mod Organizer's Executables list: it closes and starts Mod Organizer itself between steps.
-3. **New setup** (Ctrl+N): pick `ModOrganizer.exe`, its instance and the profile. The steps are found from the Executables list and put in the default order; a tool you do not have is left out. **Find my tools** says which tools the list holds, which are on your PC but not listed, and where to get the rest, and adds the ones it found to the list (with Mod Organizer closed). **Import a setup file** in the same box brings in a setup another player shared (Settings > Share this setup), for the Mod Organizer and profile picked in the box: its outputs are named after your profile, everything in it that would start a program on your PC is taken out, and what a step still needs (a program, a folder) is set in Settings - Check (F5) names it. A setup file put into the Setups folder by hand has nothing taken out: before the window starts anything of it (a run, a tool opened for its settings) a box lists what it starts on your PC (Mod Organizer, the setup's commands, each program a step names) and it goes on only once you allow it; the box comes back only when one of those is changed outside the window. Outputs are named `<output> - <profile>` (for example `DynDOLOD Output - My Profile`), so the outputs of each profile stay apart.
+2. Start `Tool Runner.exe` by itself, not from Mod Organizer's Executables list: it closes and starts Mod Organizer between steps.
+3. **New setup** (Ctrl+N): pick `ModOrganizer.exe`, its instance and the profile. The steps come from the Executables list in the default order; a missing tool is left out. **Find my tools** says which tools the list holds, which are on the PC but not listed, and where to get the rest, and adds the ones it found (with Mod Organizer closed). **Import a setup file** in the same box brings in a setup another player shared (Settings > Share this setup) for the picked Mod Organizer and profile: its outputs are renamed for this profile, anything that would start a program is taken out, and what a step still needs (a program, a folder) is set in Settings - Check (F5) names it. A setup file put into the Setups folder by hand keeps everything: before the window starts anything from it (a run, a tool opened for its settings), a box lists what it starts (Mod Organizer, the setup's commands, each program a step names), and nothing runs until it is allowed; the box comes back only when one of those changes outside the window. Outputs are named `<output> - <profile>` (for example `DynDOLOD Output - My Profile`), so each profile's outputs stay apart.
 4. **Tools** (at the top): **Set it up** beside each tool, or **Set up each in turn** (see [Each tool's settings](#each-tools-settings)).
 5. **Check** (F5). When it is clean, press **Dry run** (Ctrl+D) to see what a run would do, then **Start** (Ctrl+Enter).
 
@@ -55,28 +55,28 @@ The **GETTING STARTED** card in the window walks through the same steps until a 
 
 ## The window
 
-- **Left:** the steps, each with its tick, the last time it ran and how it went.
+- **Left:** the steps, each with its tick, when it last ran and how it went.
   - Right-click a step to run it alone, run from it, or run up to it.
   - Space switches the selected step on or off.
-  - Alt+Up / Alt+Down moves it, or drag it to any place in the list (a line shows where it lands); an order that breaks the tools' own instructions is asked about first.
-  - **Use old output** (under the list, or right-click): the step is not run and the output its tool made before stays in your game. A box says first exactly what that means for that tool: when it was made, what changed in your mods since, which tools of the run are built again before it, and what you would see in the game. It is refused when there is no old output, or when a plugin of it needs a master that is gone. The old output is switched off with the others and back on at that step's place, so the tools after it build on it.
-- **Right:** the running step, its time left, the tool's own progress and plain messages.
+  - Alt+Up / Alt+Down moves it, or drag it anywhere in the list (a line shows where it lands); an order that breaks the tools' instructions shows a warning first.
+  - **Use old output** (under the list, or right-click): the step does not run and the output its tool made before stays in the game. A box first says what that means for that tool: when it was made, what changed in the mods since, which tools of the run rebuild before it, and what may look wrong in game. Refused when there is no old output, or when a plugin of it needs a master that is gone. The old output goes off with the others and back on at that step's place, so the tools after it build on it.
+- **Right:** the running step, its time left, the tool's progress and plain messages.
 - **Start and Stop:** always in the same place.
-  - **Stop now** ends every program the run started at once and puts everything back (under a minute).
+  - **Stop now** ends every program the run started and puts everything back (under a minute).
   - **Stop after this step** lets the step finish first.
-- **When a run ends** it is summed up under its title: which steps finished, why one did not and what to do about it, what it built and how big, what took longest, and what to do next. The plain log ends with the same lines.
-- **Safe to close:** the light at the bottom says so. Closing during a run stops the run cleanly first; a put-back, an undo or a tool opened from Settings is never cut off - the window waits and then closes by itself.
-- **History** (Ctrl+H, or its button at the top of Settings): every past run with its steps, times, notes and log; **Open its folder**.
-- **The log is colored:** green as planned, yellow a warning worth a look, red what failed or went off plan (a message box left to you, a step that failed).
-- **History, Settings and Themes** open in separate windows that can be sized and moved, the main window usable beside them. The log can be hidden (the cards above take its room) or popped out (Ctrl+L) with Follow, Detailed, Wrap lines and Copy all.
-- **Tools** (at the top): every tool of the setup you can set up (FasterNGIO among them when the grass step uses it), each set up once (**Set it up**, **Set up each in turn**); START shows this box by itself before a setup's first run. A Mod Organizer you have open stays open: the tool is started through it when it shows this setup's profile and nothing in the profile has to change, and always with **Keep MO2 open** on and its Tools menu entry; otherwise Mod Organizer closes first.
-- **Run again from <step>:** shown when the last run failed or was stopped - starts it again at the step that did not finish; the steps before it are not run again.
-- **Queue:** run several setups one after another. Tick them, put them in order, and choose whether a failed run ends the queue or the next setup starts anyway (a stopped run always ends it).
+- **When a run ends** it is summed up under its title: which steps finished, why one did not and what to do, what it built and how big, what took longest, and what to do next. The plain log ends with the same lines.
+- **Safe to close:** the light at the bottom says so. Closing during a run stops the run cleanly first; a put-back, an undo or a tool opened from Settings is never cut off - the window waits, then closes.
+- **History** (Ctrl+H, or its button at the top of Settings): every past run with its steps, times, notes and log; **Open folder**.
+- **The log is colored:** green as planned, yellow a warning worth a look, red what failed or went off plan (a message box left to the player, a failed step).
+- **History, Settings and Themes** open in separate windows that can be sized and moved, with the main window usable beside those windows. The log can be hidden (the cards above take its room) or popped out (Ctrl+L) with Follow, Detailed, Wrap lines and Copy all.
+- **Tools** (at the top): every tool of the setup that can be set up (FasterNGIO too when the grass step uses it), each set up once (**Set it up**, **Set up each in turn**); START shows this box before a setup's first run. An open Mod Organizer stays open: the tool starts through it when it shows this setup's profile and nothing in the profile has to change, and always with **Keep MO2 open** on and its Tools menu entry; otherwise Mod Organizer closes first.
+- **Run again from <step>:** shown after a failed or stopped run - starts again at the step that did not finish; the steps before it do not run again.
+- **Queue:** run several setups one after another. Tick the setups, set the order, and choose whether a failed run ends the queue or the next setup starts anyway (a stopped run always ends it).
 - **MO2 Changelog** (Ctrl+M, the History window's second view): every mod added to or removed from Mod Organizer, and in each profile every mod added, removed, ticked, unticked or moved (and into which section), with when and whether a run did it. **Look now** notes the current state.
 - **Alerts** when a run ends: a Windows notification and a sound (on), a taskbar flash (off). The window never pulls itself or any tool to the front.
-- **Closing the window during a run asks first:** stop the run and close (the window closes once your profile is back), or keep the window open. Nothing keeps running after the window is gone.
-- **Each step's last run:** pick a step to see when it last ran, how it ended and whether its output still matches your load order. The log shows the run step by step in plain words; tick **Detailed** for every line.
-- **For every player:** the keyboard alone works everywhere (Tab, the arrow keys, Space, Esc closes a panel, Ctrl+F finds a setting and names the other steps whose settings hold the word), and screen readers (Narrator, NVDA, JAWS) hear what changes - the running step, a step waiting for you, the result - and each step with its state. The title bar and the taskbar button show the running step and its progress. Settings > The window's look has a High contrast look (followed by itself while Windows has high contrast on), a color-blind safe look and a bigger text size; the window fits small screens.
+- **Closing the window during a run asks first:** stop the run and close (once the profile is back), or keep the window open. Nothing keeps running after the window is gone.
+- **Each step's last run:** pick a step to see when it last ran, how it ended and whether its output still matches the load order. The log shows the run step by step in plain words; tick **Detailed** for every line.
+- **Accessibility:** the keyboard alone works everywhere (Tab, the arrow keys, Space, Esc closes a panel, Ctrl+F finds a setting and names other steps whose settings match), and screen readers (Narrator, NVDA, JAWS) read what changes - the running step, a step waiting, the result - and each step with its state. The title bar and taskbar button show the running step and its progress. Themes has a High contrast look (used by itself while Windows high contrast is on), a color-blind safe look and a bigger text size; the window fits small screens.
 
 ## The steps
 
@@ -84,9 +84,9 @@ The default order (from dyndolod.info and the Landscape Fixer and PGPatcher page
 
 | # | key | step | notes |
 |---|---|---|---|
-| 1 | `shaders` | Shader caches | The game builds each shader mod's cache at its main menu. Only rebuilt when the shader mod, its settings, a shader feature mod or the game changed (Settings). |
+| 1 | `shaders` | Shader caches | The game builds each shader mod's cache at the main menu. Rebuilt only when the shader mod, its settings, a shader feature mod or the game changed (Settings). |
 | 2 | `cleansave` | Clean save | DynDOLOD's clean save, in game. Off in a new setup. |
-| 3 | `synthesis` | Synthesis | Your saved Synthesis pipeline. |
+| 3 | `synthesis` | Synthesis | The saved Synthesis pipeline. |
 | 4 | `landscapefixer` | Landscape Fixer | Before PGPatcher, xLODGen, TexGen and DynDOLOD (its author's order). It replaced SnowFixer and AutoBlend, which are not supported. |
 | 5 | `pgpatcher` | PGPatcher | Before TexGen, TreeLODGen and DynDOLOD. |
 | 6 | `xlodgen` | xLODGen | Terrain LOD, before DynDOLOD. |
@@ -95,15 +95,15 @@ The default order (from dyndolod.info and the Landscape Fixer and PGPatcher page
 | 9 | `treelodgen` | TreeLODGen | Before TexGen. |
 | 10 | `texgen` | TexGen | Before DynDOLOD / AnvilLOD. |
 | 11 | `dyndolod` | DynDOLOD | After every other patch. |
-| 11 | `anvillod` | AnvilLOD | In place of DynDOLOD. With both in Mod Organizer's Executables list a new setup switches DynDOLOD's step on and AnvilLOD's off; tick the one you use - the two together are refused. |
+| 11 | `anvillod` | AnvilLOD | In place of DynDOLOD. With both in the Executables list, a new setup turns DynDOLOD on and AnvilLOD off; only one may be ticked. |
 | 12 | `pandora` | Pandora Behaviour Engine+ | |
 | 13 | `playsave` | Final save | Off in a new setup. |
 
-A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if it is done, the step goes on; if its window asks a question the runner knows, it is answered; an unknown question stops the step and shows its text. A box of a tool or of Mod Organizer that it does not know is never pressed: the step names what was on screen.
+A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if it is done, the step goes on; a question the runner knows is answered; an unknown question stops the step and shows its text. An unknown box of a tool or of Mod Organizer is never pressed: the step names what was on screen.
 
-**Pop-ups in the game:** for as long as a run's game is open, every message box the game shows is found within seconds and closed, whatever the step is doing: a known one with its right answer, an unknown one with the button that takes nothing on (its cancel, else a declining word, else its last) and named in the run's notes. A setting leaves unknown ones to you instead.
+**Pop-ups in the game:** while a run's game is open, every message box the game shows is found within seconds and closed, whatever the step is doing: a known one with its right answer, an unknown one with the button that takes nothing on (its cancel, else a declining word, else the last), named in the run's notes. A setting leaves unknown ones to the player instead.
 
-**Order rules.** Moving a step so that one of these breaks opens a warning with the reason:
+**Order rules.** Moving a step so that one of these breaks shows a warning with the reason:
 - clean save before xLODGen;
 - Synthesis before DynDOLOD;
 - Landscape Fixer before PGPatcher and DynDOLOD;
@@ -116,41 +116,41 @@ A step whose tool sits idle for the setup's idle time (2 minutes) is checked: if
 
 ## The clean save and the final save
 
-dyndolod.info's Help/Clean-Save explains when a clean save is needed. It says there is no need for one when only updating existing DynDOLOD plugins and Occlusion.esp, which is why the clean save is off in a new setup.
+dyndolod.info's Help/Clean-Save explains when a clean save is needed. No clean save is needed when only existing DynDOLOD plugins and Occlusion.esp are updated, so the clean save is off in a new setup.
 
-**New game:** the tick beside **START**. Tick it when you will start a new character after the run: a new game has no save to keep clean, so the clean save and the final save are left out of every run while it is ticked (their rows say so, and the preview lists them as left out). Untick it once you play on an existing save again. It is kept in the setup.
+**New game:** the tick beside **START**, for a new character after the run. A new game has no save to keep clean, so the clean save and the final save are left out while it is ticked (their rows and the preview say so). Untick it to play on an existing save again. It is kept in the setup.
 
 **Clean save, with DevBench:**
-1. Your newest save is loaded (never one the runner made) and left for a full minute.
-2. DynDOLOD is switched off through DynDOLOD's menu call, then 30 seconds.
-3. You are taken off a horse and out of a fight. A werewolf or vampire lord form, a dragon in flight, a conversation, a menu or a scene is waited out first; a form or a mount that does not end stops the step and says so.
-4. Where you stand is noted, and you and your followers go to the QASmoke test cell.
-5. It saves there and the game closes.
+1. The newest save is loaded (never one the runner made) and left for a full minute.
+2. DynDOLOD is switched off through its menu call, then 30 seconds.
+3. The player is taken off a horse and out of a fight. A werewolf or vampire lord form, a dragon in flight, a conversation, a menu or a scene is waited out first; a form or a mount that does not end stops the step and says so.
+4. The spot is noted, and the player and followers go to the QASmoke test cell.
+5. The game saves there and closes.
 6. Every old output is switched off.
-7. That save is loaded past its missing-file warnings, left a full minute, and saved again. This is the clean save the rebuild starts from.
+7. That save is loaded past its missing-file warnings, left a full minute, and saved again: the clean save the rebuild starts from.
 
 Only DynDOLOD's *generated* output is switched off; DynDOLOD DLL NG, its Resources and every other DynDOLOD mod stay on.
 
 **Final save:**
 1. The clean save is loaded with every new output on and left a full minute.
-2. You and your followers are taken back to the spot you stood on.
+2. The player and followers are taken back to the noted spot.
 3. DynDOLOD is switched on again.
-4. It saves as `Tool Runner - ready to play`. Load that final save.
+4. The game saves as `Tool Runner - ready to play`. Load that save to play.
 
-**Without DevBench**, both are guided: the window says each in-game step ("note exactly where you are", "go back to the place you noted") and waits for **Done**.
+**Without DevBench**, both are guided: the window names each in-game step ("note exactly where you are", "go back to the place you noted") and waits for **Done**.
 
-**Shaders:** a run builds its shader cache once, in its first step, and every later game start of that run reads it; the wait before a load asks the shader mod itself whether it is done. The game never loads a save while its shaders compile, and shaders compiled at a later start are reported in the log and the run's notes. Only the part of the shader mod's settings that decides which shaders exist ("Disable at Boot") counts as a change - the game rewrites the rest by itself.
+**Shaders:** a run builds its shader cache once, in its first step, and every later game start of that run uses it; before a load, the shader mod is asked whether it is done. The game never loads a save while shaders compile, and shaders compiled at a later start are reported in the log and the run's notes. Only the shader mod setting that decides which shaders exist ("Disable at Boot") counts as a change - the game rewrites the rest by itself.
 
 ## Each tool's settings
 
 The runner never draws a tool's options itself. Instead:
 
-- **Learn settings (opens the tool)**, or **Tools** at the top: the tool opens through Mod Organizer, you set it up the way you always do and close it. The runner keeps every settings file the tool changed (in the tool's folders, in Mod Organizer's overwrite, and where a tool saves outside its folder: Landscape Fixer's file for this Mod Organizer instance in the app-data folder, xLODGen's LOD options in xEdit's settings file beside the game's plugins.txt; Mod Organizer's own record of a mod, its meta.ini, never). Pandora saves the patches you tick when a Launch has finished; a run gives it the newest of those it finds (the ones kept here, the last run's, the ones it saved building into the game's Data). Before each run of that step those files are put in place, and after it they go back to what they were, also after a failure or a crash.
+- **Learn settings (opens the tool)**, or **Tools** at the top: the tool opens through Mod Organizer, is set up as usual and closed. The runner keeps every settings file the tool changed (in the tool's folders, in Mod Organizer's overwrite, and where a tool saves elsewhere: Landscape Fixer's file for this Mod Organizer instance in the app-data folder, xLODGen's LOD options in xEdit's settings file beside the game's plugins.txt; never a mod's meta.ini). Pandora saves its ticked patches once a Launch has finished; a run gives it the newest it finds (the ones kept here, the last run's, the ones it saved into the game's Data). Before each run of that step those files are put in place, and after it those files go back as before, also after a failure or a crash.
 - **To change a setting**, learn it again.
-- FasterNGIO keeps its window's choices in `%LOCALAPPDATA%\FasterNGIO\settings.ini`, which its command line does not read: a run passes each choice (placement, rejection, empty cells, the blade cap, model geometry, seasons, worldspaces) as its command-line option, before the step's own FasterNGIO arguments.
-- TexGen and DynDOLOD keep their window's values in no file; their values are read off the tool's debug log instead, and a run notes any value that differs from what was learned.
-- **Find the mods it is built from** (LOD steps): the mods in your profile that change grass, trees or landscape, each with its Mod Page, plus the LOD tool's help pages. On a Community Shaders setup, dyndolod.info's Community Shaders page comes first. The runner never guesses another author's values.
-- **Check tools for updates:** each tool's newest version from Nexus or GitHub. **Mod Page** opens it in your browser; the runner downloads and installs nothing.
+- FasterNGIO keeps its window's choices in `%LOCALAPPDATA%\FasterNGIO\settings.ini`, which its command line does not read: a run passes each choice (placement, rejection, empty cells, the blade cap, model geometry, seasons, worldspaces) as a command-line option, before the step's FasterNGIO arguments.
+- TexGen and DynDOLOD keep their window's values in no file; the values are read from the tool's debug log, and a run notes any value that differs from what was learned.
+- **Find the mods it is built from** (LOD steps): the mods in the profile that change grass, trees or landscape, each with its Mod Page, plus the LOD tool's help pages. On a Community Shaders setup, dyndolod.info's Community Shaders page comes first. The runner never guesses another author's values.
+- **Check tools for updates:** each tool's newest version from Nexus or GitHub. **Mod Page** opens it in the browser; the runner downloads and installs nothing.
 
 ## Settings
 
@@ -158,27 +158,27 @@ The runner never draws a tool's options itself. Instead:
 |---|---|---|
 | Shader caches | rebuild when changed / every run / never | when changed |
 | Idle time | minutes a tool may sit with no work before it is checked | 2 |
-| Game pop-ups | a pop-up of the game that the run does not know is closed at once and named in the log and the run's notes - or left to you, and the step stops when you do not answer | closed |
-| Box wait | seconds a box of the game left to you may stay open before its step stops | 60 |
-| Directory cache | Cached Recursive Directory Walk with its question off: a new cache at the game starts of the run after it changed the game's files, at every start, or never (you are only told its cache is old); the mod's setting is put back after each step | after a change |
-| Check for updates | the Check button (F5) also asks each tool's page and the program's own for a newer version | on |
+| Game pop-ups | an unknown game pop-up is closed at once and named in the log and the run's notes - or left to the player, and the step stops if nobody answers | closed |
+| Box wait | seconds a game box left to the player may stay open before its step stops | 60 |
+| Directory cache | Cached Recursive Directory Walk with its question off: a new cache at the run's game starts after it changed the game's files, at every start, or never (then only a note that the cache is old); the mod's setting is put back after each step | after a change |
+| Check for updates | Check (F5) also asks each tool's page and the program's for a newer version | on |
 | Free disk space needed (GB) | GB a run needs before it starts | 20 |
-| Do not start a run that will not fit on the disk | the room a run takes is worked out per disk from each output's size when it was last built (one more copy of every output it remakes, where its tool writes it and where its old one is kept); a run that will not fit is not started. Off: it is only told | on |
+| Do not start a run that will not fit on the disk | the room a run needs is worked out per disk from each output's last size (one more copy of every output it remakes, where its tool writes it and where the old one is kept); a run that will not fit is not started. Off: only a warning | on |
 | Alerts | notification, sound, taskbar flash | on, on, off |
 | Commands before / after a run (Settings > Command line) | commands run before the run starts (must succeed) and after it ends | none |
 | Preview before a run | the what-will-happen box | on |
-| Backups to keep | runs whose old outputs stay in the backups folder (0 = all); below it, how much room they take and **Keep only the newest now** | 5 |
+| Backups to keep | runs whose old outputs stay in the backups folder (0 = all); below it, the room those backups take and **Keep only the newest now** | 5 |
 | Lower priority | the tools run at a lower priority, so the PC stays smoother | off |
-| Reminders | while a step waits for you in the game, a reminder every so many minutes | off |
-| Character to load | the character whose saves the game steps load, picked from the characters of this profile's saves (or the most recent save of any character); a save of another character is never loaded - a named one is refused with both names, an earlier clean save of another character is passed over | your newest save |
+| Reminders | while a step waits for the player in game, a reminder every so many minutes | off |
+| Character to load | the character whose saves the game steps load, from this profile's saves (or the newest save of any character); another character's save is never loaded - a named one is refused with both names, an earlier clean save of another character is passed over | the newest save |
 | MO2 Changelog | profiles and mod-name beginnings to leave out of that view | none |
-| Share this setup | writes a copy another player can import: steps and options, with every path of your PC, its Mod Organizer and backup folder and its before / after commands taken out (names masked, in the file name too); a PGPatcher settings set it names is listed for the other player to make | - |
-| New versions of this program | at most once a day, when the window opens, its download page is asked for the newest version; a newer one shows a bar with its download page and **Not now** | on |
-| Themes (Ctrl+T, or its button at the top of Settings) | eleven looks, light and dark, each a card in the theme's colors, with High contrast and a color-blind safe look; one click uses a look at once in every window. **New theme from the one in use** writes a copy into the Themes folder to change (every value says where it shows) - the title bar, border and error box take its colors too (Windows 11). The text size is there as well | white and blue |
+| Share this setup | writes a copy another player can import: steps and options, with every path, the Mod Organizer and backup folder and the before / after commands taken out (names masked, in the file name too); a PGPatcher settings set it names is listed for the other player to make | - |
+| New versions of this program | at most once a day, when the window opens, the download page is asked for the newest version; a newer one shows a bar with its download page and **Not now** | on |
+| Themes (Ctrl+T, or its button at the top of Settings) | eleven looks, light and dark, each a card in its colors, with High contrast and a color-blind safe look; one click applies a look in every window. **New theme from the one in use** writes a copy into the Themes folder to change (every value says where it shows) - the title bar, border and error box follow it too (Windows 11). The text size is there as well | white and blue |
 
 ## The setup file
 
-Each setup is a JSON file in `Tool Runner Data\Setups\`. The window writes it; you rarely need to open it. Unknown keys are kept as they are.
+Each setup is a JSON file in `Tool Runner Data\Setups\`. The window writes it; it rarely needs opening. Unknown keys are kept unchanged.
 
 **Top level:**
 
@@ -192,10 +192,10 @@ Each setup is a JSON file in `Tool Runner Data\Setups\`. The window writes it; y
 | `idleMinutes`, `minFreeGb`, `keepBackups`, `diskForecastStops` | the settings above |
 | `alerts` | `notification`, `sound`, `flash` |
 | `beforeRun`, `afterRun` | commands, one per line |
-| `lodOutputs` | LOD output mods switched off before the first step, with the steps' own outputs (Settings > Run) |
+| `lodOutputs` | LOD output mods switched off before the first step, with the steps' outputs (Settings > Run) |
 | `placement` | where the tools' plugins stand in the plugin list after a run: a list of `[plugin, place]`, the place `last_master`, `after:<plugin>` or `end` (a new setup: `PGPatcher.esp` below the last master, `DynDOLOD.esm` below it, `DynDOLOD.esp` and `Occlusion.esp` at the end). Change or empty it in Settings > Run |
 | `placeAfter` | the place a plugin gets when a run first ticks it: `{ "plugin": "the plugin it goes below" }` (Settings > Run) |
-| `gameFolderWrites` | false: nothing is written into the game folder (the game-run grass cache needs NGIO's PrecacheGrass.txt there, so that route asks for true) |
+| `gameFolderWrites` | false: nothing is written into the game folder (the game-run grass cache needs NGIO's PrecacheGrass.txt there, so that route needs true) |
 | `steps` | the steps in order: `step` (its key), `on`, `settings` |
 
 **Step settings most steps share:**
@@ -206,38 +206,38 @@ Each setup is a JSON file in `Tool Runner Data\Setups\`. The window writes it; y
 | `args` | extra arguments for the tool |
 | `output_mod` | the mod its output is filed into |
 | `output_dir` | where the tool writes before the output is filed |
-| `deadline_min` | the longest the step may take (the two save steps have no limit of the whole step: their waits are separate settings) |
+| `deadline_min` | the longest the step may take (the two save steps have no limit for the whole step: their waits are separate settings) |
 | `disable_during` / `enable_during` | mods switched off / on while this step runs |
 | `replaces` | mods its output replaces for good (switched off at the end) |
 | `worldspaces` | (xLODGen, DynDOLOD) the worldspaces, or `all` |
 | `min_files` | the fewest files that count as a result |
-| `image` | the tool's program file name, when it is not the one its entry in Mod Organizer names |
+| `image` | the tool's program file name, when it is not the one its Mod Organizer entry names |
 | `settings_dirs` | more folders the tool keeps settings in (for Learn settings) |
 | `nexus_id` | the number of the tool's Nexus page, for the update check |
 
-Every one of these, and of the settings below, can be set on the step's page in Settings: one the setup's file does not hold yet is listed there with the default the step uses.
+Every one of these, and of the settings below, can be set on the step's page in Settings; one the setup file does not hold yet is listed with the step's default.
 
 **Step-specific settings** (the default in brackets):
 
 | step | keys |
 |---|---|
 | `shaders` | `caches` (each: `shader_mod`, `output_mod`, optional `settings_mod`), `launch_executable`, `build_for_off` (off), `on_crash` (ask, restart or stop), `crash_wait_min` (30), `max_restarts` (3), `idle_s` (45), `quiet_min` (5), `sanity_min` (3: stop when the shader mod shows no sign of running), `settle_s` (30, before the game is closed) |
-| `cleansave` | `interior_cell` (QASmoke), `wait_s` (60), `dyndolod_wait_s` (30), `dyndolod_off`, `save` (a save to load instead of your newest), `settle_s` (10, after the teleport), `launch_executable` |
+| `cleansave` | `interior_cell` (QASmoke), `wait_s` (60), `dyndolod_wait_s` (30), `dyndolod_off`, `save` (a save to load instead of the newest), `settle_s` (10, after the teleport), `launch_executable` |
 | `playsave` | `launch_executable`, `save` (the save to start from when the run made no clean save), `wait_s` (60), `dyndolod_wait_s` (30), `settle_s` (10, after the teleport) |
 | the save steps | `start_min` (8: the game start's limit), `compile_watch_s` (300) and `compile_max_min` (90): the watch for a shader compile before a save is loaded |
 | every game step | `max_offers` (3) and `offer_wait_min` (30): how often Faster Archives may close the game for its offer, and how long its window may wait for a choice |
 | `grass` | `by` (`fasterngio` or `game`), `fasterngio_exe`, `fasterngio_args` (--world all), `stall_min` (10); the game route: `first_start_min` (5), `stuck_min` (20), `max_restarts` (15), `max_idle_restarts` (3) |
-| `pgpatcher` | `settings` (a settings set beside the setup), `pglite_check` (off), `live_settings` and `pgpatcher_mod` (where PGPatcher's own settings file is, when it is not beside its program) |
+| `pgpatcher` | `settings` (a settings set beside the setup), `pglite_check` (off), `live_settings` and `pgpatcher_mod` (where PGPatcher's settings file is, when not beside its program) |
 | `synthesis` | `build_min` (15), `exe_path` |
-| `landscapefixer` | `tool_writes` (the mod Landscape Fixer itself writes into - "LandscapeFixer Output" in a new setup; its files move into the step's output mod after the run), `min_files` (3) |
-| `acmos` | `reads` (the LOD folder it paints), `then_move_to_mod`, `hidden` (false: it runs in the open instead of where it never shows), `roads` (the road set, by ACMOS's own name), `exe` |
+| `landscapefixer` | `tool_writes` (the mod Landscape Fixer writes into - "LandscapeFixer Output" in a new setup; its files move into the step's output mod after the run), `min_files` (3) |
+| `acmos` | `reads` (the LOD folder it paints), `then_move_to_mod`, `hidden` (false: it runs on screen instead of hidden), `roads` (the road set, by its ACMOS name), `exe` |
 | `treelodgen` | `exe`, `dyndolod` (DynDOLOD's folder), `preset` (DynDOLOD's preset file), `extra_args` |
-| `texgen`, `dyndolod` | `start_buttons` (the words on its start button, when they are not "Start"); `dyndolod` also `preset`, `no_terrain_underside` (off) |
+| `texgen`, `dyndolod` | `start_buttons` (the words on its start button, when not "Start"); `dyndolod` also `preset`, `no_terrain_underside` (off) |
 | `anvillod` | `exe`, `dyndolod`, `preset` (high), `skse_dll` (1170), `extra_args` |
 
 ## Command line
 
-The window is not needed for any of these:
+None of these needs the window:
 
 ```
 "Tool Runner.exe" run --setup <file> [--only <step> | --from <step> | --until <step>]
@@ -246,12 +246,12 @@ The window is not needed for any of these:
 "Tool Runner.exe" check --setup <file>              the checks Start runs, nothing changed
 "Tool Runner.exe" preview --setup <file> [--only <step> | --from <step> | --until <step>]   what a run would do, nothing changed
 "Tool Runner.exe" dryrun --setup <file> [--only <step> | --from <step> | --until <step>]   everything a start would meet and then do; nothing started
-"Tool Runner.exe" status [--setup <file>]           what is going right now
-"Tool Runner.exe" catalog                           everything it refuses or fails on: its code, what it means, what to do
+"Tool Runner.exe" status [--setup <file>]           what is running now
+"Tool Runner.exe" catalog                           every refusal and failure: its code, what it means, what to do
 "Tool Runner.exe" lod --setup <file> --step <step>  the mods a LOD step is built from
 "Tool Runner.exe" updates --setup <file>            the tools' newest versions
-"Tool Runner.exe" restore [--setup <file>] [--late-start-settled]   put back a run that did not finish (--late-start-settled: a start
-                                                    of Mod Organizer Windows never answered has settled - the window asks this itself)
+"Tool Runner.exe" restore [--setup <file>] [--late-start-settled]   put back a run that did not finish (--late-start-settled: a Mod
+                                                    Organizer start Windows never answered has settled - the window asks this too)
 "Tool Runner.exe" undo --setup <file>               undo the setup's last run
 "Tool Runner.exe" tools --mo2 <ModOrganizer.exe> [--instance <folder>] [--add]   which tools it finds; --add puts the found ones in the list
 "Tool Runner.exe" test-tools --setup <file>          each tool opened to the window a run presses; nothing pressed
@@ -268,10 +268,10 @@ Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 
 | code | meaning |
 |---|---|
-| 0 | finished / clean / (`dryrun`) it would start / (`status`) nothing is going |
+| 0 | finished / clean / (`dryrun`) it would start / (`status`) nothing is running |
 | 1 | failed / refused / (`status`) a run was cut off and its profile is not back |
 | 2 | stopped |
-| 3 | wrong arguments - also an option the command does not have, or one typed without what it names: nothing runs |
+| 3 | wrong arguments - also an unknown option, or one missing its value: nothing runs |
 | 4 | (`updates`) a tool has a newer version |
 | 5 | (`status`) a run is going |
 
@@ -279,77 +279,77 @@ Steps are named by their keys (see [The steps](#the-steps)). Exit codes:
 
 ## Where it keeps its files
 
-`Tool Runner Data` beside the exe, or `%LOCALAPPDATA%\Tool Runner` when that folder cannot be written. Settings > **Keep data through updates** moves it into `%LOCALAPPDATA%\Tool Runner` for good, so every copy of Tool Runner - also a new version unzipped elsewhere - uses it:
+`Tool Runner Data` beside the exe, or `%LOCALAPPDATA%\Tool Runner` when that folder cannot be written. Settings > **Keep data through updates** moves it to `%LOCALAPPDATA%\Tool Runner` for good, so every copy of Tool Runner - also a new version unzipped elsewhere - uses it:
 
-- `Setups\` - your setups
+- `Setups\` - the setups
 - `Runs\<run>\` - each run's record (`journal.json`), its `log.txt` and the load-order files from before it; `Runs\current log.txt` mirrors the running run's log
 - `Backups\` - each run's old outputs (the last 5 runs)
 - `Scratch\` - tools' working output before it is filed
-- `Themes\` - `Theme template.json` and your themes
+- `Themes\` - `Theme template.json` and the added themes
 - `Languages\` - added or corrected language files
 - `MO2 Changes\` - the MO2 Changelog's history (the last 10,000 changes)
 - `Bug reports\` - the zips **Bug report** writes (the newest 10 stay)
-- `crash.txt` - what went wrong inside the program itself, kept to half a megabyte (older notes move to `crash (older).txt`)
+- `crash.txt` - errors inside the program, kept under half a megabyte (older notes move to `crash (older).txt`)
 - `Shared setups\` - the copies **Share this setup** writes
-- `new version.json` - when it last asked for the newest version, and a version you set aside
+- `new version.json` - when it last asked for the newest version, and a version set aside
 - `window.json` - the size of the window and of its pop-out windows, and whether the log is hidden
 
-Each setup keeps its newest 100 run records, and `output sizes.json` beside the setups remembers how big each output was when it was last built (the forecast of the room a run takes reads it). FasterNGIO's grass route needs a folder path with no space, so it works in `ProgramData\ToolRunner`.
+Each setup keeps its newest 100 run records, and `output sizes.json` beside the setups holds each output's size when it was last built (the forecast of the room a run needs reads it). FasterNGIO's grass route needs a folder path with no space, so it works in `ProgramData\ToolRunner`.
 
-To remove the program: Settings > **Remove program data** sends all of this (and its run backups and its ProgramData folder) to the Recycle Bin after a list of exactly what goes - your setups kept if you want; then delete the program. The output mods stay in Mod Organizer.
+To remove the program: Settings > **Remove program data** sends all of this (and its run backups and its ProgramData folder) to the Recycle Bin after a list of exactly what goes - setups kept if wanted; then delete the program. The output mods stay in Mod Organizer.
 
 ## Safety
 
 - It never writes into the game folder (unless a setup asks for the game-run grass cache).
-- It never brings a window to the front and never moves your mouse.
-- It never ends a program it did not start. A program you start from Mod Organizer while a run goes (xEdit, BodySlide) is waited for, and a game it did not start is never closed.
+- It never brings a window to the front and never moves the mouse.
+- It never ends a program it did not start. A program started from Mod Organizer during a run (xEdit, BodySlide) is waited for, and a game it did not start is never closed.
 - It never runs beside another run of itself, a running game or a Mod Organizer download.
-- Before a run it also checks the PC: Mod Organizer and the runner started the same way (both normal, or both as administrator); no second Mod Organizer install open; the plugin limit (254 full plugins, 4096 light ones - `.esl` files and ESL-flagged plugins - counted the way the game counts); a Windows restart waiting for an update; running on battery; folders whose path is so long that a tool could pass Windows' 260-letter limit. It warns about folders that cause trouble - inside Program Files, kept in step by a cloud app, on a network drive - and about Windows' controlled folder access. It also warns when DynDOLOD's, Occlusion's or PGPatcher's PG_ plugin is not where that tool's guide says it loads.
-- A tool it stops is stopped by the process it started, never by name.
-- A setup file put into the Setups folder by hand (from a guide, from another player) shows what it starts on your PC - Mod Organizer, the setup's commands before and after a run, each program a step names - once, before anything of it runs from the window (a run, a queue, a tool opened for its settings, Test my tools). It runs only once you allow it, and is asked about again only when one of those changes outside the window. A setup made or imported in the window is yours and is not asked about; one brought in with **Import a setup file** has all of that taken out.
-- It never fights you in Mod Organizer: while you use the Mod Organizer the run works with, it waits instead of closing it under you; if a Mod Organizer the run did not start is open, it waits for it (up to 30 minutes); every mod you tick, untick or install during a run is kept as you left it (the run switches only the outputs it makes).
-- A failed or stopped run leaves no empty output behind: an output it made that holds nothing but its meta.ini leaves the mod list, its folder moved into the run's backup.
-- It works in any language. Windows' buttons are known by their ids and Mod Organizer's by where they stand; in another language Mod Organizer's close questions are answered by what it is doing, and a download or a program of yours is never closed under. The game's load boxes are read in the game's words, from the game's files. Mod Organizer's "lost a request" and "already running" boxes in another language are left for you and named at the wait's limit.
-- Root Builder: a step allows for its build, and Mod Organizer is not closed before it has cleared its files. Settings offers our add-on, Root Builder Profiles, where you have Root Builder.
-- A tool's update can rename or move what this program presses. The check says when a tool is newer than the version this release was proven with, and **Test my tools** in Settings opens each tool to the window a run presses and looks for what it would press, with nothing pressed.
-- Settings also offers an entry in Mod Organizer's Tools menu, and an option to run the game steps in a small, muted window (your game settings go back after each step).
+- Before a run it also checks the PC: Mod Organizer and the runner started the same way (both normal, or both as administrator); no second Mod Organizer install open; the plugin limit (254 full plugins, 4096 light ones - `.esl` files and ESL-flagged plugins - counted as the game counts); a Windows restart waiting for an update; running on battery; paths so long that a tool could pass Windows' 260-character limit. It warns about trouble folders - inside Program Files, synced by a cloud app, on a network drive - and about Windows' controlled folder access. It also warns when DynDOLOD's, Occlusion's or PGPatcher's PG_ plugin is not where that tool's guide says it loads.
+- A tool is stopped by the process the run started, never by name.
+- A setup file put into the Setups folder by hand (from a guide, from another player) shows what it starts - Mod Organizer, the setup's commands before and after a run, each program a step names - once, before anything of it runs from the window (a run, a queue, a tool opened for its settings, Test my tools). It runs only once allowed, and is asked about again only when one of those changes outside the window. A setup made or imported in the window is not asked about; one brought in with **Import a setup file** has all of that taken out.
+- It never fights the player in Mod Organizer: while the run's Mod Organizer is in use, the run waits instead of closing it; if a Mod Organizer the run did not start is open, the run waits for it (up to 30 minutes); every mod ticked, unticked or installed during a run stays as left (the run switches only the outputs it makes).
+- A failed or stopped run leaves no empty output: an output holding nothing but its meta.ini leaves the mod list, its folder moved into the run's backup.
+- Any language works. Windows' buttons are found by their ids and Mod Organizer's by position; in another language Mod Organizer's close questions are answered by what it is doing, and a download or a running program is never closed. The game's load boxes are read in the game's words, from the game's files. Mod Organizer's "lost a request" and "already running" boxes in another language are left open and named at the wait's limit.
+- Root Builder: a step allows for its build, and Mod Organizer is not closed before it has cleared its files. Settings offers the add-on Root Builder Profiles where Root Builder is installed.
+- A tool update can rename or move what this program presses. The check says when a tool is newer than the version this release was proven with, and **Test my tools** in Settings opens each tool to the window a run presses and looks for what it would press, with nothing pressed.
+- Settings also offers an entry in Mod Organizer's Tools menu, and an option to run the game steps in a small, muted window (the game's display settings go back after each step).
 - An older output of the same tool still ticked is named before the run: a new output starts at the bottom of Mod Organizer's left pane, so an old copy higher up would win over it.
-- It goes online for one thing only - a version number: at most once a day Tool Runner's download page (Nexus or GitHub) is asked for its newest version (Settings can turn it off), and **Check tools for updates** asks each tool's Mod Page. No account, no tracking. A bug report is a file you attach yourself.
-- Built for long sessions: every process, Windows handle and web connection it opens is released, nothing it keeps in memory grows without a limit, and a leak test runs every loop it repeats thousands of times on every change.
+- It goes online for one thing only - a version number: at most once a day Tool Runner's download page (Nexus or GitHub) is asked for the newest version (Settings can turn it off), and **Check tools for updates** asks each tool's Mod Page. No account, no tracking. A bug report is a file attached by hand.
+- Built for long sessions: every process, Windows handle and web connection it opens is released, nothing kept in memory grows without limit, and a leak test runs every loop it repeats thousands of times on every change.
 
 ## Mod Organizer and game troubles it handles
 
-Each of these was met on a real setup; the runner deals with it by itself and says so in the run's log.
+Each of these was met on a real setup; the runner handles it and says so in the run's log.
 
 | trouble | what the runner does |
 |---|---|
 | Steam is not running | A Steam copy of the game needs it, or Mod Organizer waits on its "start Steam?" question. Steam is started first (quietly) and given time to sign in. |
-| Two Mod Organizers start at once | A second copy started at the same moment (a download link, a click) shows "already running". When the runner itself started Mod Organizer that minute, the box is answered and the run goes on; a copy you started is left to you. |
-| A game that died left a program behind | A crash reporter still running inside Mod Organizer's virtual folder can crash Mod Organizer's next start. The start waits up to 2 minutes for it to finish, then names it and stops - it never ends a program it cannot prove it started. |
-| A download stuck as "unfinished" | A finished download whose `.unfinished` copy stayed beside it (the same bytes) is not taken as a download in progress. The check names it - clear its row in Mod Organizer's Downloads tab. |
+| Two Mod Organizers start at once | A second copy started at the same moment (a download link, a click) shows "already running". When the runner started Mod Organizer that minute, the box is answered and the run goes on; a copy the player started is left alone. |
+| A game that died left a program behind | A crash reporter still running inside Mod Organizer's virtual folder can crash Mod Organizer's next start. The start waits up to 2 minutes, then names it and stops - it never ends a program it did not start. |
+| A download stuck as "unfinished" | A finished download with a leftover `.unfinished` copy (the same bytes) is not taken as a download in progress. The check names it - clear its row in Mod Organizer's Downloads tab. |
 | An SKSE plugin fails to load | Windows' "plugin failed to load" box before the game is up is answered **No** (the game goes on without that plugin) and the plugin is named in the log. |
 | A mod's message box after a load | A box that opens while a save settles (a mod's notice, a perk reset) is answered like a load box; one that says another box will follow is waited for (up to 10 minutes). |
 | A warm Bottled Shaders start | Bottled Shaders' "start-up pass over" line ends the compile watch early, so a start with nothing to compile does not sit 5 minutes at the main menu. |
 
 ## Troubleshooting
 
-- **A problem inside one tool.** Run that tool by hand first. If it does the same, report it to that tool's author; if it only happens through this program, report it here.
-- **Check (F5) names a problem.** Fix what it names; nothing has changed yet. Whatever stops a start or a run says what to do about it and carries a code - see [If a start is refused or a run stops](#if-a-start-is-refused-or-a-run-stops).
-- **A step failed.** Its old output is back and the run's log says why: **History** > the run > **Open its folder** > `log.txt`.
+- **A problem inside one tool.** Run that tool by hand first. If it does the same, report it to that tool's author; if it only happens through Tool Runner, report it here.
+- **Check (F5) names a problem.** Fix what it names; nothing has changed yet. Whatever stops a start or a run says what to do and carries a code - see [If a start is refused or a run stops](#if-a-start-is-refused-or-a-run-stops).
+- **A step failed.** Its old output is back and the run's log says why: **History** > the run > **Open folder** > `log.txt`.
 - **The PC crashed mid-run.** Start the program and press **Put my profile back**.
-- **The run finished but you want the old outputs back.** History > pick the run > **Undo this run** (only the last run that changed that profile or those outputs): each output and your mod and plugin lists go back as they were before it, the mods you ticked, unticked or installed since stay as you left them (a change of order goes back with the lists), and the run's outputs stay in its backup under `undone`.
+- **The old outputs are wanted back after a finished run.** History > pick the run > **Undo this run** (only the last run that changed that profile or those outputs): each output and the mod and plugin lists go back as they were before it, mods ticked, unticked or installed since stay as left (an order change goes back with the lists), and the run's outputs stay in its backup under `undone`.
 - **A tool's settings look wrong.** Set it up again (**Tools** at the top > **Set up again**, or Settings > the step > **Learn settings**).
-- **The shader cache rebuilds every run.** Settings > Shader caches; a rebuild only happens when the shader mod, its settings, a shader feature mod or the game changed. A compile at the final save's start means the cache was out of date.
+- **The shader cache rebuilds every run.** Settings > Shader caches; a rebuild happens only when the shader mod, its settings, a shader feature mod or the game changed. A compile at the final save's start means the cache was out of date.
 - **A tool asks something the runner does not know.** The step stops and shows the question: answer it in the tool once (or learn its settings), then run again.
-- **A tool never started.** The failure names what Mod Organizer showed and wrote in its log when it was asked to start it.
-- **The game closed during an in-game step.** The failure names the crash log your crash logger wrote (Crash Logger, Trainwreck, .NET Script Framework).
-- **Landscape Fixer did not start its run.** The failure quotes Landscape Fixer's own status line (no game folder, no profile ...); fix that in its window once, then run again.
+- **A tool never started.** The failure names what Mod Organizer showed and logged when asked to start it.
+- **The game closed during an in-game step.** The failure names the crash log the crash logger wrote (Crash Logger, Trainwreck, .NET Script Framework).
+- **Landscape Fixer did not start its run.** The failure quotes Landscape Fixer's status line (no game folder, no profile ...); fix that in its window once, then run again.
 
-**Bug reports:** History > pick the run > **Bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - your Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Tool-Runner/issues) or a post in the Nexus Bugs tab.
+**Bug reports:** History > pick the run > **Bug report** writes one zip with the run's logs, its setup and the versions of Windows, Mod Organizer, the game and each tool - the Windows user name and PC name masked. Attach it to an [issue](https://github.com/izzybinbizzy/Tool-Runner/issues) or a post in the Nexus Bugs tab.
 
 ## If a start is refused or a run stops
 
-The window, the logs and the command line say what was found and what to do, with a code to quote in a bug report. These are all 101 of them (`"Tool Runner.exe" catalog` prints the same list). A tool's own documented errors (out of memory, a missing master, a broken grass cache file ...) are explained the same way, with the tool's help page.
+The window, the logs and the command line say what was found and what to do, with a code to quote in a bug report. These are all 101 (`"Tool Runner.exe" catalog` prints the same list). A tool's documented errors (out of memory, a missing master, a broken grass cache file ...) are explained the same way, with the tool's help page.
 
 **A start that was refused (nothing was touched)**
 
@@ -479,46 +479,46 @@ The window, the logs and the command line say what was found and what to do, wit
 
 ## The window's language
 
-The window comes in English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe, Русский, Українська, 日本語, 简体中文 and 한국어. Pick one in **Settings > Program > LANGUAGE**; it applies at the next start. What the program writes while it works (the log, the messages, the run's summary) stays English, so a bug report reads the same for everyone.
+The window comes in English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Türkçe, Русский, Українська, 日本語, 简体中文 and 한국어. Pick one in **Settings > Program > LANGUAGE**; it applies at the next start. What the program writes while working (the log, the messages, the run's summary) stays English, so a bug report reads the same for everyone.
 
-An added language file adds a language or corrects a shipped one, text by text: one file, `Languages\\<its name>.json` in the data folder, each English text and its translation. **Make a language file** writes every text of the window into such a file, each waiting for its translation; a file you already started keeps what it holds. A file named like a shipped language (for example `Deutsch.json`) is laid over it: what it translates wins, what it leaves out keeps the shipped words.
+An added language file adds a language or corrects a shipped one, text by text: one file, `Languages\<name>.json` in the data folder, each English text and its translation. **Make a language file** writes every text of the window into such a file, each waiting for its translation; a file already started keeps what it holds. A file named like a shipped language (for example `Deutsch.json`) is laid over it: what it translates wins, what it leaves out keeps the shipped words.
 
 ## Add-ons: for modders
 
-You can add your patcher with one file in the patcher's mod, with no code of yours loaded into the program. Put a `.json` file in a folder called `Tool Runner` in that mod's folder:
+A patcher is added with one file in its mod, and no code is loaded into the program. Put a `.json` file in a folder called `Tool Runner` in that mod's folder:
 
 ```json
 {
   "schema": 1,
-  "name": "My Patcher",
-  "author": "Your name",
+  "name": "Example Patcher",
+  "author": "Author name",
   "page": "https://www.nexusmods.com/skyrimspecialedition/mods/00000",
-  "program": "tools/MyPatcher.exe",
+  "program": "tools/ExamplePatcher.exe",
   "arguments": "--auto",
-  "output": "My Patcher Output",
+  "output": "Example Patcher Output",
   "minutes": 30,
-  "makes": "MyPatch.esp",
+  "makes": "ExamplePatch.esp",
   "after": "synthesis"
 }
 ```
 
-- `name`, `author`, `program` and `output` are needed, and `schema` is 1.
-- `program`: an `.exe` inside your mod, written from your mod's folder. It must run by itself and end by itself, with exit code 0 when it worked: a run has nobody at the PC. `arguments` are what it needs for that.
-- `output`: names the mod your files go into, as every output is named (`My Patcher Output - My Profile`). What your tool writes through Mod Organizer lands in its overwrite folder, and goes from there into that mod.
-- `makes` (optional): a file your tool must write, from the game's Data folder. A run without it counts as failed and the old output comes back.
+- `name`, `author`, `program` and `output` are required, and `schema` is 1.
+- `program`: an `.exe` inside the mod, as a path from the mod's folder. It must run and end by itself, with exit code 0 when it worked: nobody is at the PC during a run. `arguments` are what it needs for that.
+- `output`: the mod the files go into, named like every output (`Example Patcher Output - My Profile`). What the tool writes through Mod Organizer lands in its overwrite folder and moves from there into that mod.
+- `makes` (optional): a file the tool must write, as a path from the game's Data folder. A run without it counts as failed and the old output comes back.
 - `minutes` (optional, 60 if left out; 1 to 600): how long it may take. The player can change it on the step's page in Settings.
-- `page` (optional): an https:// link to your tool's page, shown to the player with your add-on.
-- A key the file does not have in this list is named as a typing mistake, and comments and trailing commas are allowed.
-- `before` / `after` (optional): the step it goes before or after, by its key (see The steps). If you name neither, it goes before TexGen, so the LOD tools see what it made.
+- `page` (optional): an https:// link to the tool's page, shown to the player with the add-on.
+- A key not in this list is named as a typing mistake; comments and trailing commas are allowed.
+- `before` / `after` (optional): the step it goes before or after, by its key (see The steps). With neither, it goes before TexGen, so the LOD tools see what it made.
 
-The player sees what your file will start and allows it once in Settings > ADD-ONS, and is asked again if your file changes. **Check my add-on file** there, or `"Tool Runner.exe" addon-check <file>`, says in plain words what is wrong with it.
+The player sees what the file will start and allows it once in Settings > ADD-ONS, and is asked again if the file changes. **Check my add-on file** there, or `"Tool Runner.exe" addon-check <file>`, says in plain words what is wrong with it.
 
 ## Credits and license
 
-The tools it runs belong to their authors; Tool Runner only starts the copy you downloaded and presses its buttons, and none of their files are in the download:
+The tools it runs belong to their authors; Tool Runner only starts the installed copy and presses its buttons, and none of their files are in the download:
 
 - DynDOLOD, TexGen and xLODGen - sheson
-- PGPatcher - hakasapl and its contributors
+- PGPatcher - hakasapl and contributors
 - Landscape Fixer and TreeLODGen - Cl3mus
 - ACMOS Road Generator - DoubleYou
 - Faster NGIO Grass Cache - hanotak
@@ -528,13 +528,13 @@ The tools it runs belong to their authors; Tool Runner only starts the copy you 
 - DevBench - alandtse
 - Mod Organizer 2 - the Mod Organizer 2 team
 
-Landscape Fixer's source (Cl3mus, GPL-3.0) was read to follow it the way it works; nothing of its code is in the program. The window's accent brushes are generated from WPF's own theme files (MIT license, the .NET Foundation).
+Landscape Fixer's source (Cl3mus, GPL-3.0) was read to learn how it works; none of its code is in the program. The window's accent colors come from WPF's Fluent theme files (MIT license, the .NET Foundation).
 
-Ideas from other tools, each written fresh - no code of theirs is in it:
+Ideas from other tools, each written fresh - none of their code is in it:
 
 - PGPatcher (hakasapl, GPL-3.0) - an output holding only meta.ini counts as empty; the old output is touched only once everything else is ready.
-- Cl3mus's tools (GPL-3.0) - the run order, and one dedicated output per tool.
-- Synthesis (the Mutagen team, GPL-3.0) - its programs end with it, as Stop now ends every program a run started.
-- DynDOLOD (sheson, its public help pages) - no generated output active while generating, and the clean-save rules.
+- Cl3mus's tools (GPL-3.0) - the run order, and one output per tool.
+- Synthesis (the Mutagen team, GPL-3.0) - closing every program a run starts.
+- DynDOLOD (sheson, its public help pages) - no generated output on while generating, and the clean-save rules.
 
 Built on Microsoft .NET (MIT). Tool Runner is GPL-3.0-or-later.
